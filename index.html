@@ -1,437 +1,2930 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Josefina Urquiza | Data Analyst</title>
-<meta name="description" content="Portafolio de Josefina Urquiza, analista de datos con formación científica y experiencia en una PyME. Power BI, SQL y Python.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #F6F3FC;
-    --surface: #FFFFFF;
-    --ink: #2A2146;
-    --muted: #625A7D;
-    --violet: #6F4CD8;
-    --violet-deep: #4F32A8;
-    --lilac: #E4DBFA;
-    --lilac-soft: #EFEAFB;
-    --line: #DDD3F4;
-    --radius: 14px;
-    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-    --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-  }
-  a { color: var(--violet-deep); }
-  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
-  .wrap { width: min(1080px, 100% - 3rem); margin-inline: auto; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8ff">
 
-  /* Navegación */
-  .nav { padding: 1.25rem 0; }
-  .nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
-  .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-  .nav ul { list-style: none; display: flex; gap: 1.5rem; margin: 0; padding: 0; flex-wrap: wrap; }
-  .nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
-  .nav a:hover { color: var(--violet-deep); }
+  <title>Josefina Urquiza | Data Analyst & Business Intelligence</title>
+  <meta name="description" content="Portfolio de Josefina Urquiza. Análisis de datos, Business Intelligence, investigación científica y proyectos con Python, SQL y Power BI.">
 
-  /* Hero */
-  .hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0 clamp(3rem, 7vw, 5rem); }
-  .hero .wrap { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
-  .hero h1 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(2.2rem, 5.2vw, 3.9rem);
-    line-height: 1.05;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.25rem;
-    max-width: 16ch;
-  }
-  .hero p { color: var(--muted); max-width: 52ch; margin: 0 0 1.75rem; }
-  .hero .name { font-weight: 600; color: var(--ink); margin-bottom: 0.5rem; }
-  .btn {
-    display: inline-block;
-    background: var(--violet);
-    color: #fff;
-    padding: 0.7rem 1.3rem;
-    border-radius: 999px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.15s;
-  }
-  .btn:hover { background: var(--violet-deep); }
-  .btn.ghost { background: transparent; color: var(--violet-deep); border: 2px solid var(--violet); padding: calc(0.7rem - 2px) calc(1.3rem - 2px); }
-  .btn.ghost:hover { background: var(--lilac-soft); }
-  .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-  .hero svg { width: 100%; height: auto; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  /* Secciones */
-  section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
-  h2 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(1.7rem, 3.4vw, 2.4rem);
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-    margin: 0 0 0.75rem;
-  }
-  .lead { color: var(--muted); max-width: 60ch; margin: 0 0 2.5rem; }
+  <style>
+    :root {
+      --bg: #faf9ff;
+      --white: #ffffff;
+      --ink: #292640;
+      --muted: #77758d;
+      --line: #e9e6f4;
 
-  /* Proyectos */
-  .project {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: clamp(1.5rem, 4vw, 3rem);
-    align-items: center;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    margin-bottom: 2rem;
-  }
-  .project.flip .media { order: 2; }
-  .project h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.5rem;
-    line-height: 1.2;
-    margin: 0 0 0.6rem;
-  }
-  .project .context { margin: 0 0 1rem; color: var(--muted); }
-  .result {
-    background: var(--lilac-soft);
-    border-left: 4px solid var(--violet);
-    border-radius: 0 10px 10px 0;
-    padding: 0.8rem 1rem;
-    margin: 0 0 1rem;
-  }
-  .result strong { display: block; font-weight: 600; margin-bottom: 0.15rem; }
-  .result.pending { border-left-style: dashed; background: transparent; border: 2px dashed var(--line); border-left: 4px dashed var(--violet); color: var(--muted); }
-  .role { font-size: 0.95rem; color: var(--muted); margin: 0 0 1rem; }
-  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; margin: 0 0 1.4rem; }
-  .tags li { background: var(--lilac); color: var(--violet-deep); font-size: 0.88rem; font-weight: 500; padding: 0.2rem 0.7rem; border-radius: 999px; }
+      --purple: #8065e8;
+      --purple-dark: #6248c5;
+      --purple-soft: #eee9ff;
 
-  /* Carrusel */
-  .carousel { position: relative; }
-  .frame {
-    background: var(--lilac-soft);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-  }
-  .frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .caption { margin: 0.6rem 0 0; font-size: 0.92rem; color: var(--muted); min-height: 1.5em; }
-  .controls { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.4rem; }
-  .controls button {
-    border: 1px solid var(--line);
-    background: var(--surface);
-    color: var(--violet-deep);
-    width: 2.4rem; height: 2.4rem;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    cursor: pointer;
-  }
-  .controls button:hover { background: var(--lilac-soft); }
-  .dots { display: flex; gap: 0.4rem; flex: 1; justify-content: center; }
-  .dots button { width: 0.7rem; height: 0.7rem; padding: 0; background: var(--lilac); border: none; }
-  .dots button[aria-current="true"] { background: var(--violet); }
-  .single .controls { display: none; }
+      --blue: #6599e8;
+      --blue-soft: #e9f2ff;
 
-  /* Trayectoria */
-  .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: start; }
-  .about p { color: var(--muted); margin: 0 0 1rem; max-width: 52ch; }
-  .path { margin: 0; padding: 0; }
-  .path div { padding: 1rem 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; }
-  .path div:last-child { border-bottom: 1px solid var(--line); }
-  .path dt { color: var(--violet-deep); font-weight: 600; }
-  .path dd { margin: 0; }
-  .path dd span { display: block; color: var(--muted); font-size: 0.97rem; }
+      --cyan: #78c8d8;
+      --pink: #f4d9ed;
+      --peach: #ffe8dc;
+      --mint: #def3e9;
 
-  /* Stack */
-  .stack { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
-  .stack li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; }
-  .stack b { display: block; font-family: var(--font-display); font-size: 1.1rem; }
-  .stack span { color: var(--muted); font-size: 0.95rem; }
+      --shadow: 0 14px 40px rgba(87, 69, 151, .09);
+      --shadow-hover: 0 20px 45px rgba(87, 69, 151, .15);
 
-  /* Contacto */
-  .contact { background: var(--lilac); border-radius: 28px; padding: clamp(2rem, 5vw, 3.5rem); }
-  .contact p { max-width: 50ch; margin: 0 0 1.5rem; }
-  footer { padding: 2rem 0 3rem; color: var(--muted); font-size: 0.92rem; }
+      --display: "Manrope", sans-serif;
+      --body: "DM Sans", sans-serif;
+      --mono: "DM Mono", monospace;
 
-  @media (max-width: 820px) {
-    .hero .wrap, .project, .about { grid-template-columns: 1fr; }
-    .project.flip .media { order: 0; }
-    .hero svg { max-width: 360px; }
-    .path div { grid-template-columns: 1fr; gap: 0.2rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .btn { transition: none; }
-  }
-</style>
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.65 var(--body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 92px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--purple-dark);
+      font: 500 .73rem var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 0 4px var(--purple-soft);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      letter-spacing: -.045em;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.13;
+      margin: 12px 0;
+    }
+
+    .section-intro {
+      max-width: 620px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 35px;
+      margin-bottom: 36px;
+    }
+
+    .section-head .section-intro {
+      max-width: 440px;
+      margin: 0;
+    }
+
+    /* NAVIGATION */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 255, .88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(230, 225, 245, .8);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .brand {
+      font: 800 1.05rem var(--display);
+      letter-spacing: -.05em;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--purple);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--muted);
+      font-size: .87rem;
+      font-weight: 600;
+      transition: color .2s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -7px;
+      width: 0;
+      height: 2px;
+      border-radius: 5px;
+      background: var(--purple);
+      transition: width .25s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--purple-dark);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links .nav-contact {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+    }
+
+    .nav-links .nav-contact::after {
+      display: none;
+    }
+
+    .nav-links .nav-contact:hover {
+      background: var(--purple);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .language-switch {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+    }
+
+    .language-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      font: 500 .72rem var(--mono);
+      transition: .2s;
+    }
+
+    .language-switch button.active {
+      background: var(--purple);
+      color: white;
+    }
+
+    .language-switch button:hover:not(.active) {
+      color: var(--purple-dark);
+      background: var(--purple-soft);
+    }
+
+    /* BUTTONS */
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease,
+        border-color .25s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-4px);
+    }
+
+    .button.primary {
+      color: white;
+      background: linear-gradient(120deg, var(--purple), #987eea);
+      box-shadow: 0 8px 20px rgba(128, 101, 232, .23);
+    }
+
+    .button.primary:hover {
+      box-shadow: 0 13px 28px rgba(128, 101, 232, .32);
+    }
+
+    .button.secondary {
+      color: var(--purple-dark);
+      background: white;
+      border-color: #ded7f5;
+    }
+
+    .button.secondary:hover {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+    }
+
+    .button .arrow {
+      display: inline-block;
+      transition: transform .2s;
+    }
+
+    .button:hover .arrow {
+      transform: translate(3px, 3px);
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding: 88px 0 100px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(196, 183, 255, .22), transparent 38%),
+        radial-gradient(ellipse at 5% 85%, rgba(176, 221, 245, .23), transparent 35%),
+        var(--bg);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border: 1px solid rgba(128, 101, 232, .10);
+      border-radius: 50%;
+      right: -190px;
+      top: 30px;
+      box-shadow:
+        0 0 0 35px rgba(128, 101, 232, .025),
+        0 0 0 75px rgba(128, 101, 232, .02);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .hero-role {
+      color: var(--purple-dark);
+      font-weight: 700;
+      margin: 18px 0 0;
+    }
+
+    .hero h1 {
+      max-width: 690px;
+      font-size: clamp(3.1rem, 6.5vw, 5.5rem);
+      line-height: 1.02;
+      margin: 15px 0 22px;
+    }
+
+    .hero h1 em {
+      color: var(--purple);
+      font-style: normal;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero h1 em::after {
+      content: "";
+      position: absolute;
+      height: 10px;
+      left: 2px;
+      right: 2px;
+      bottom: -5px;
+      border-radius: 50%;
+      background: rgba(128, 101, 232, .18);
+      transform: rotate(-1deg);
+    }
+
+    .hero-copy {
+      max-width: 610px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 29px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 27px;
+    }
+
+    .hero-tags span {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: white;
+      border: 1px solid var(--line);
+      color: #68647f;
+      font: .69rem var(--mono);
+      transition: .2s;
+    }
+
+    .hero-tags span:hover {
+      transform: translateY(-3px);
+      background: var(--purple-soft);
+      border-color: #d8cef9;
+      color: var(--purple-dark);
+    }
+
+    /* HERO VISUAL */
+
+    .hero-visual {
+      position: relative;
+      min-height: 400px;
+      display: grid;
+      place-items: center;
+    }
+
+    .visual-orb {
+      position: absolute;
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .visual-orb.one {
+      width: 260px;
+      height: 260px;
+      background: linear-gradient(140deg, #ded6ff, #eeeaff);
+      right: 0;
+      top: 0;
+    }
+
+    .visual-orb.two {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(140deg, #cceafa, #e3f5ff);
+      left: 0;
+      bottom: 10px;
+      animation-delay: -2s;
+    }
+
+    .visual-card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 410px);
+      padding: 26px;
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 26px;
+      background: rgba(255,255,255,.82);
+      backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+      transition: transform .4s ease, box-shadow .4s ease;
+    }
+
+    .visual-card:hover {
+      transform: rotate(0) translateY(-7px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .visual-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font: .68rem var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .visual-status {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #78c99e;
+      box-shadow: 0 0 0 5px #e5f6ed;
+    }
+
+    .visual-title {
+      font: 800 1.55rem var(--display);
+      letter-spacing: -.05em;
+      margin-top: 23px;
+    }
+
+    .visual-subtitle {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    .chart {
+      width: 100%;
+      margin: 15px 0 5px;
+      display: block;
+    }
+
+    .chart-bar {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: grow 1.2s ease both;
+    }
+
+    .chart-bar:nth-of-type(2) { animation-delay: .1s; }
+    .chart-bar:nth-of-type(3) { animation-delay: .2s; }
+    .chart-bar:nth-of-type(4) { animation-delay: .3s; }
+    .chart-bar:nth-of-type(5) { animation-delay: .4s; }
+
+    .visual-foot {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      color: var(--muted);
+      font: .65rem var(--mono);
+    }
+
+    .floating-note {
+      position: absolute;
+      z-index: 3;
+      right: -8px;
+      bottom: 30px;
+      padding: 12px 17px;
+      border-radius: 15px;
+      background: linear-gradient(130deg, var(--purple), #9b82ed);
+      color: white;
+      box-shadow: 0 10px 24px rgba(128, 101, 232, .25);
+      font: .68rem var(--mono);
+      transform: rotate(-4deg);
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .floating-note strong {
+      display: block;
+      font: 800 1.4rem var(--display);
+    }
+
+    /* PROJECTS */
+
+    .projects-section {
+      background:
+        radial-gradient(ellipse at 95% 5%, rgba(190, 210, 255, .22), transparent 30%),
+        #f3f1fb;
+    }
+
+    .project-list {
+      display: grid;
+      gap: 23px;
+    }
+
+    .project {
+      display: grid;
+      grid-template-columns: .92fr 1.08fr;
+      align-items: center;
+      gap: 38px;
+      padding: 28px;
+      background: white;
+      border: 1px solid #e8e3f5;
+      border-radius: 24px;
+      box-shadow: 0 6px 22px rgba(87, 69, 151, .035);
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project::before {
+      content: "";
+      position: absolute;
+      width: 4px;
+      top: 22px;
+      bottom: 22px;
+      left: 0;
+      border-radius: 0 5px 5px 0;
+      background: linear-gradient(var(--purple), var(--blue));
+      opacity: .65;
+      transition: width .25s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: #d4c9f4;
+      box-shadow: var(--shadow-hover);
+    }
+
+    .project:hover::before {
+      width: 6px;
+    }
+
+    .project:nth-child(even) {
+      grid-template-columns: 1.08fr .92fr;
+    }
+
+    .project:nth-child(even) .project-media {
+      order: 2;
+    }
+
+    .project-media {
+      min-width: 0;
+    }
+
+    .frame {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(140deg, #f2efff, #edf5ff);
+      border: 1px solid #e7e1f7;
+      border-radius: 17px;
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform .45s ease;
+    }
+
+    .project:hover .frame img {
+      transform: scale(1.025);
+    }
+
+    .caption {
+      min-height: 1.4em;
+      color: var(--muted);
+      font-size: .76rem;
+      margin: 9px 2px 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .controls button {
+      width: 33px;
+      height: 33px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      color: var(--purple-dark);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: .2s;
+    }
+
+    .controls button:hover {
+      background: var(--purple);
+      color: white;
+      transform: scale(1.08);
+    }
+
+    .dots {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .dots button {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      background: #d9d3eb;
+    }
+
+    .dots button[aria-current="true"] {
+      background: var(--purple);
+      transform: scale(1.35);
+    }
+
+    .single .controls {
+      display: none;
+    }
+
+    .project-number {
+      display: inline-flex;
+      color: var(--purple-dark);
+      background: var(--purple-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font: 500 .66rem var(--mono);
+      letter-spacing: .06em;
+    }
+
+    .project h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+      line-height: 1.22;
+      margin: 12px 0;
+    }
+
+    .context {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-bottom: 15px;
+    }
+
+    .result {
+      padding: 13px 16px;
+      margin: 0 0 14px;
+      border-radius: 0 13px 13px 0;
+      border-left: 3px solid var(--blue);
+      background: var(--blue-soft);
+      font-size: .85rem;
+    }
+
+    .result strong {
+      display: block;
+      color: #4777b9;
+      font: 500 .68rem var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      margin-bottom: 4px;
+    }
+
+    .role {
+      color: var(--muted);
+      font-size: .78rem;
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      list-style: none;
+      margin: 0 0 17px;
+    }
+
+    .tags li {
+      padding: 5px 9px;
+      border: 1px solid #e7e3f1;
+      border-radius: 999px;
+      background: #faf9fd;
+      color: #625d79;
+      font-size: .68rem;
+      font-weight: 600;
+      transition: .2s;
+    }
+
+    .tags li:hover {
+      background: var(--purple-soft);
+      border-color: #d8cdf8;
+      color: var(--purple-dark);
+      transform: translateY(-2px);
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--purple-dark);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .project-link span {
+      transition: transform .2s;
+    }
+
+    .project-link:hover span {
+      transform: translate(4px, -4px);
+    }
+
+    /* EXPERIENCE */
+
+    .experience-section {
+      background: white;
+    }
+
+    .experience-layout {
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      gap: 75px;
+      align-items: start;
+    }
+
+    .side-intro {
+      position: sticky;
+      top: 115px;
+    }
+
+    .side-intro h2 {
+      max-width: 390px;
+    }
+
+    .side-intro p {
+      color: var(--muted);
+      max-width: 370px;
+    }
+
+    .side-note {
+      display: inline-flex;
+      margin-top: 18px;
+      padding: 10px 14px;
+      border-radius: 5px 14px 14px 14px;
+      background: var(--mint);
+      color: #477d67;
+      font-size: .78rem;
+      font-weight: 700;
+      transform: rotate(-2deg);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 25px;
+      border-left: 2px solid #e8e2f7;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 31px 17px;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: white;
+      border: 3px solid var(--purple);
+      box-shadow: 0 0 0 5px var(--purple-soft);
+    }
+
+    .timeline-date {
+      color: var(--purple-dark);
+      font: 500 .68rem var(--mono);
+      margin-bottom: 7px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.08rem;
+      letter-spacing: -.025em;
+      margin-bottom: 4px;
+    }
+
+    .timeline-place {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: .84rem;
+      margin-bottom: 6px;
+    }
+
+    .timeline-item p:last-child {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    /* EDUCATION */
+
+    .education-section {
+      background: #f5f3fc;
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+      margin-top: 30px;
+    }
+
+    .education-card {
+      position: relative;
+      padding: 23px;
+      border: 1px solid #e7e1f5;
+      border-radius: 19px;
+      background: white;
+      overflow: hidden;
+      transition: .3s ease;
+    }
+
+    .education-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: #cfc3f4;
+    }
+
+    .education-card:nth-child(2) {
+      background: #fdfcff;
+    }
+
+    .education-card:nth-child(3) {
+      background: #fafdff;
+    }
+
+    .education-icon {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 1.15rem;
+      margin-bottom: 17px;
+    }
+
+    .education-card:nth-child(2) .education-icon {
+      background: var(--blue-soft);
+      color: #4777b9;
+    }
+
+    .education-card:nth-child(3) .education-icon {
+      background: var(--mint);
+      color: #477d67;
+    }
+
+    .education-year {
+      color: var(--purple-dark);
+      font: 500 .68rem var(--mono);
+    }
+
+    .education-card h3 {
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 7px 0;
+    }
+
+    .education-card p {
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    /* TOOLS */
+
+    .tools-section {
+      background: white;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .tool-card {
+      min-height: 145px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      position: relative;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .tool-card::after {
+      content: "";
+      position: absolute;
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      right: -35px;
+      bottom: -40px;
+      background: var(--tool-color, var(--purple-soft));
+      opacity: .55;
+      transition: transform .35s;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-6px);
+      border-color: #d4c9f4;
+      box-shadow: var(--shadow);
+    }
+
+    .tool-card:hover::after {
+      transform: scale(2);
+    }
+
+    .tool-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--tool-color, var(--purple-soft));
+      color: var(--tool-ink, var(--purple-dark));
+      font: 800 1rem var(--display);
+      margin-bottom: 13px;
+      transition: transform .25s;
+    }
+
+    .tool-card:hover .tool-icon {
+      transform: rotate(-7deg) scale(1.08);
+    }
+
+    .tool-card h3 {
+      position: relative;
+      z-index: 1;
+      font: 800 .98rem var(--display);
+      margin-bottom: 5px;
+    }
+
+    .tool-card p {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-size: .8rem;
+      line-height: 1.55;
+    }
+
+    .learning {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 25px;
+      padding: 9px 14px;
+      border: 1px dashed #cfc3f4;
+      border-radius: 999px;
+      background: #faf8ff;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .learning strong {
+      color: var(--purple-dark);
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+      padding: 90px 0 65px;
+      background:
+        radial-gradient(ellipse at 5% 20%, rgba(193, 180, 255, .2), transparent 30%),
+        var(--bg);
+    }
+
+    .contact-card {
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 35px;
+      padding: clamp(30px, 5vw, 58px);
+      border-radius: 27px;
+      background: linear-gradient(115deg, #6f59c8, #8875dc 65%, #779fe0);
+      color: white;
+      box-shadow: 0 15px 35px rgba(100, 78, 190, .18);
+    }
+
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50%;
+      right: 12%;
+      top: -180px;
+      box-shadow:
+        0 0 0 35px rgba(255,255,255,.05),
+        0 0 0 70px rgba(255,255,255,.035);
+    }
+
+    .contact-card .eyebrow {
+      color: #eeeaff;
+    }
+
+    .contact-card .eyebrow::before {
+      background: white;
+      box-shadow: 0 0 0 4px rgba(255,255,255,.18);
+    }
+
+    .contact-card h2 {
+      position: relative;
+      z-index: 1;
+      margin: 12px 0;
+    }
+
+    .contact-card p {
+      position: relative;
+      z-index: 1;
+      max-width: 530px;
+      color: #f0edff;
+      font-size: .92rem;
+    }
+
+    .contact-links {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: end;
+      gap: 9px;
+      max-width: 350px;
+    }
+
+    .contact-links .button {
+      min-height: 41px;
+      padding: 0 14px;
+      font-size: .78rem;
+    }
+
+    .contact-links .button.primary {
+      background: white;
+      color: var(--purple-dark);
+      box-shadow: none;
+    }
+
+    .contact-links .button.secondary {
+      color: white;
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.38);
+    }
+
+    .contact-links .button.secondary:hover {
+      background: rgba(255,255,255,.2);
+      border-color: white;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 23px 0 30px;
+      color: var(--muted);
+      font-size: .76rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+    
+
+
+    /* MINI PROYECTOS */
+    .mini-projects {
+      padding: 2.5rem 0;
+    }
+
+    .mini-projects-header h2 {
+      font-size: clamp(1.65rem, 3vw, 2.1rem);
+      margin: 8px 0;
+    }
+
+    .mini-projects-header .eyebrow {
+      font-size: 0.68rem;
+    }
+
+    .mini-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .mini-card {
+      position: relative;
+      min-height: 190px;
+      padding: 1.2rem;
+      border: 1px solid rgba(125, 95, 190, 0.16);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #ffffff, #f6f2ff);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.7rem;
+      transition: transform 0.3s ease, box-shadow 0.3s ease,
+                  border-color 0.3s ease;
+    }
+
+    .mini-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(125, 95, 190, 0.45);
+      box-shadow: 0 10px 25px rgba(75, 55, 120, 0.10);
+    }
+
+    .mini-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #ebe3ff;
+      font-size: 1.35rem;
+      transition: transform 0.3s ease;
+    }
+
+    .mini-card:hover .mini-icon {
+      transform: rotate(-6deg) scale(1.08);
+    }
+
+    .mini-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #666477;
+    }
+
+    .mini-card a {
+      margin-top: auto;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #7654bd;
+      text-decoration: none;
+    }
+
+    .mini-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Adaptación a pantallas */
+    @media (max-width: 760px) {
+      .mini-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mini-projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-card {
+        min-height: auto;
+      }
+    }
+
+
+
+    .mini-card-image {
+      width: 100%;
+      height: 125px;
+      margin: 0.3rem 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f3efff;
+      border: 1px solid rgba(125, 95, 190, 0.12);
+    }
+
+    .mini-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .mini-card:hover .mini-card-image img {
+      transform: scale(1.04);
+    }
+
+
+    
+
+    /* SCROLL ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes grow {
+      from { transform: scaleY(.1); opacity: .3; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr .85fr;
+        gap: 30px;
+      }
+
+      .project,
+      .project:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .project:nth-child(even) .project-media {
+        order: 0;
+      }
+
+      .project-media {
+        max-width: 700px;
+        width: 100%;
+      }
+
+      .experience-layout {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .side-intro {
+        position: static;
+      }
+
+      .education-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-links {
+        justify-content: start;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(100% - 32px, 560px);
+      }
+
+      .section {
+        padding: 70px 0;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head .section-intro {
+        margin-top: 12px;
+      }
+
+      .nav {
+        min-height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 0;
+      }
+
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .nav-links {
+        gap: 18px;
+        overflow-x: auto;
+        padding: 3px 0 5px;
+      }
+
+      .nav-links a {
+        white-space: nowrap;
+        font-size: .78rem;
+      }
+
+      .nav-links .nav-contact {
+        padding: 6px 10px;
+      }
+
+      .language-switch {
+        flex-shrink: 0;
+      }
+
+      .hero {
+        padding: 60px 0 70px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 13vw, 4.5rem);
+      }
+
+      .hero-copy {
+        font-size: .94rem;
+      }
+
+      .hero-visual {
+        min-height: 330px;
+      }
+
+      .visual-card {
+        width: 88%;
+        padding: 21px;
+      }
+
+      .visual-orb.one {
+        width: 210px;
+        height: 210px;
+      }
+
+      .visual-orb.two {
+        width: 85px;
+        height: 85px;
+      }
+
+      .floating-note {
+        right: 0;
+        bottom: 5px;
+      }
+
+      .project {
+        padding: 19px;
+        border-radius: 20px;
+      }
+
+      .project h3 {
+        font-size: 1.35rem;
+      }
+
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tools-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .tool-card {
+        min-height: 0;
+        padding: 15px;
+      }
+
+      .tool-card h3 {
+        font-size: .9rem;
+      }
+
+      .tool-card p {
+        font-size: .76rem;
+      }
+
+      .timeline {
+        padding-left: 17px;
+      }
+
+      .timeline-item::before {
+        left: -24px;
+      }
+
+      .contact-card {
+        padding: 30px 23px;
+        border-radius: 22px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<header class="nav">
+  <!-- NAVIGATION -->
+
+  <header class="site-header">
+    <div class="wrap nav">
+
+      <a class="brand" href="#inicio">Josefina Urquiza<span>.</span></a>
+
+      <div class="nav-right">
+
+        <nav aria-label="Main navigation">
+          <ul class="nav-links">
+            <li><a href="#proyectos" data-i18n="navProjects">Proyectos</a></li>
+            <li><a href="#experiencia" data-i18n="navExperience">Experiencia</a></li>
+            <li><a href="#formacion" data-i18n="navEducation">Formación</a></li>
+            <li><a href="#herramientas" data-i18n="navTools">Herramientas</a></li>
+            <li><a class="nav-contact" href="#contacto" data-i18n="navContact">Contacto ↗</a></li>
+          </ul>
+        </nav>
+
+        <div class="language-switch" aria-label="Language selector">
+          <button type="button" class="active" data-lang="es">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="wrap hero-grid">
+
+        <div class="reveal">
+
+          <span class="eyebrow" data-i18n="heroEyebrow">
+            Portfolio · Córdoba, Argentina
+          </span>
+
+          <p class="hero-role" data-i18n="heroRole">
+            Analista de datos | Business Intelligence
+          </p>
+
+          <h1 data-i18n="heroTitle">
+            Una mirada <em>integral</em> de los datos.
+          </h1>
+
+          <p class="hero-copy" data-i18n="heroCopy">
+            Analista de datos con formación en ingeniería y experiencia en investigación científica y gestión operativa. Mi trabajo se centra en transformar datos de distintas fuentes en información estructurada y útil para comprender fenómenos, identificar patrones y acompañar la toma de decisiones. Combino una mirada analítica e integral con herramientas de análisis, visualización y automatización.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#proyectos">
+              <span data-i18n="heroButtonProjects">Explorar proyectos</span>
+              <span class="arrow">↘</span>
+            </a>
+
+            <a class="button secondary" href="#contacto">
+              <span data-i18n="heroButtonContact">Contactarme</span>
+            </a>
+          </div>
+
+          <div class="hero-tags">
+            <span>DATA ANALYTICS</span>
+            <span>BUSINESS INTELLIGENCE</span>
+            <span>RESEARCH</span>
+          </div>
+
+        </div>
+
+        <div class="hero-visual reveal">
+
+          <div class="visual-orb one"></div>
+          <div class="visual-orb two"></div>
+
+          <div class="visual-card">
+
+            <div class="visual-top">
+              <span>DATA IN PERSPECTIVE</span>
+              <span class="visual-status"></span>
+            </div>
+
+            <div class="visual-title" data-i18n="visualTitle">
+              Del dato al análisis.
+            </div>
+
+            <div class="visual-subtitle" data-i18n="visualSubtitle">
+              Integrar · Explorar · Modelar · Comunicar
+            </div>
+
+            <svg class="chart" viewBox="0 0 420 220" role="img" aria-label="Illustrative data chart">
+
+              <g stroke="#eeeaf6" stroke-width="1">
+                <path d="M20 40H400M20 90H400M20 140H400M20 190H400"/>
+              </g>
+
+              <g fill="#e3ddfb">
+                <rect class="chart-bar" x="42" y="124" width="42" height="66" rx="7"/>
+                <rect class="chart-bar" x="118" y="92" width="42" height="98" rx="7"/>
+                <rect class="chart-bar" x="194" y="105" width="42" height="85" rx="7"/>
+                <rect class="chart-bar" x="270" y="62" width="42" height="128" rx="7"/>
+              </g>
+
+              <rect class="chart-bar" x="346" y="34" width="42" height="156" rx="7" fill="#8065e8"/>
+
+              <path d="M63 108L139 76L215 88L291 48L367 20"
+                fill="none" stroke="#6599e8" stroke-width="3.5"
+                stroke-linecap="round" stroke-linejoin="round"/>
+
+              <g fill="#6599e8">
+                <circle cx="63" cy="108" r="4.5"/>
+                <circle cx="139" cy="76" r="4.5"/>
+                <circle cx="215" cy="88" r="4.5"/>
+                <circle cx="291" cy="48" r="4.5"/>
+                <circle cx="367" cy="20" r="5.5"/>
+              </g>
+
+            </svg>
+
+            <div class="visual-foot">
+              <span>DATA ANALYTICS</span>
+              <span>01 / 04</span>
+            </div>
+
+          </div>
+
+          <div class="floating-note">
+            <strong>10+</strong>
+            <span data-i18n="floatingNote">fuentes integradas</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section class="section projects-section" id="proyectos">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+
+          <div>
+            <span class="eyebrow" data-i18n="projectsEyebrow">Trabajo seleccionado</span>
+            <h2 data-i18n="projectsTitle">Proyectos</h2>
+          </div>
+
+          <p class="section-intro" data-i18n="projectsIntro">
+            Distintas etapas del trabajo con datos: recopilación, integración y procesamiento de información, análisis, modelado y comunicación de resultados.
+          </p>
+
+        </div>
+
+        <div class="project-list" id="lista-proyectos"></div>
+
+      </div>
+    </section>
+
+
+   <section id="mini-proyectos" class="mini-projects">
   <div class="wrap">
-    <a class="brand" href="#inicio">Josefina Urquiza</a>
-    <nav aria-label="Principal">
-      <ul>
-        <li><a href="#proyectos">Proyectos</a></li>
-        <li><a href="#trayectoria">Trayectoria</a></li>
-        <li><a href="#herramientas">Herramientas</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-    </nav>
+
+    <div class="mini-projects-header">
+      <span class="eyebrow" data-i18n="miniProjectsEyebrow">
+        Exploración y desarrollo
+      </span>
+
+      <h2 data-i18n="miniProjectsTitle">
+        Mini proyectos y experimentos
+      </h2>
+
+      <p data-i18n="miniProjectsIntro">
+        Otras iniciativas y herramientas personales que desarrollo
+        para explorar tecnologías, automatizar tareas y resolver
+        pequeñas necesidades.
+      </p>
+    </div>
+
+    <div class="mini-projects-grid">
+
+      <!-- MY KNOWLEDGE HUB -->
+      <article class="mini-card">
+
+        <div class="mini-card-top">
+          <div class="mini-icon">🧩</div>
+          <span class="mini-type" data-i18n="miniProjectExtension">
+            Extensión de Chrome
+          </span>
+        </div>
+
+        <div class="mini-card-image">
+          <img src="assets/mini-proyectos/knowledge-hub.png"
+               alt="Interfaz de la extensión My Knowledge Hub">
+        </div>
+
+        <h3>My Knowledge Hub</h3>
+
+        <p data-i18n="miniKnowledgeHubDescription">
+          Surgió de la necesidad de guardar recursos interesantes
+          para consultar más adelante. Permite organizar enlaces
+          sobre cursos, LinkedIn y otros temas, asignar prioridades
+          y agregar notas.
+        </p>
+
+        <div class="mini-footer" data-i18n="miniProjectAIAssisted">
+          Proyecto personal · Desarrollo asistido por IA
+        </div>
+
+        <a class="mini-github"
+           href="https://github.com/joseurquiza88/IA_Test/tree/27e1ec7b64addbfd67ea3a3e2375b1895c5358ab/Extension%20Google"
+           target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i>
+          <span data-i18n="miniProjectGithub">Ver en GitHub</span> ↗
+        </a>
+
+      </article>
+
+      <!-- APPLICATION TRACKER DASHBOARD -->
+      <article class="mini-card">
+
+        <div class="mini-card-top">
+          <div class="mini-icon">📊</div>
+          <span class="mini-type" data-i18n="miniProjectWebDashboard">
+            Dashboard web
+          </span>
+        </div>
+
+        <div class="mini-card-image">
+          <img src="assets/mini-proyectos/panel_seguimiento.png"
+               alt="Dashboard de seguimiento de postulaciones">
+        </div>
+
+        <h3 data-i18n="miniApplicationDashboardTitle">
+          Dashboard de seguimiento de postulaciones
+        </h3>
+
+        <p data-i18n="miniApplicationDashboardDescription">
+          Dashboard interactivo para centralizar y analizar
+          información sobre postulaciones. Conectado a una base
+          de datos en Google Sheets mediante Google Apps Script.
+        </p>
+
+        <div class="mini-footer" data-i18n="miniProjectAIAssisted">
+          Proyecto personal · Desarrollo asistido por IA
+        </div>
+
+        <a class="mini-github"
+           href="https://github.com/joseurquiza88/IA_Test/tree/27e1ec7b64addbfd67ea3a3e2375b1895c5358ab/Dashboard%20HTML_Claude_Postulaciones"
+           target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i>
+          <span data-i18n="miniProjectGithub">Ver en GitHub</span> ↗
+        </a>
+
+      </article>
+
+      <!-- SQL PRACTICE -->
+      <article class="mini-card">
+
+        <div class="mini-card-top">
+          <div class="mini-icon">🗄️</div>
+          <span class="mini-type" data-i18n="miniProjectTechnicalPractice">
+            Práctica técnica
+          </span>
+        </div>
+
+        <div class="mini-card-image">
+          <img src="assets/mini-proyectos/practica_SQL.PNG"
+               alt="Prácticas en SQL">
+        </div>
+
+        <h3 data-i18n="miniSQLTitle">
+          Prácticas de SQL
+        </h3>
+
+        <p data-i18n="miniSQLDescription">
+          Espacio de práctica para fortalecer habilidades en SQL
+          y gestión de bases de datos. Incluye consultas,
+          combinación de tablas, subconsultas, funciones de
+          agregación, CTEs y análisis de información utilizando
+          distintos conjuntos de datos.
+        </p>
+
+        <div class="mini-footer" data-i18n="miniProjectLearning">
+          Práctica personal · Aprendizaje continuo
+        </div>
+
+        <a class="mini-github"
+           href="https://github.com/joseurquiza88/Proyectos-SQL.git"
+           target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-github"></i>
+          <span data-i18n="miniProjectGithub">Ver en GitHub</span> ↗
+        </a>
+
+      </article>
+
+    </div>
   </div>
-</header>
+</section>
 
-<main id="inicio">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <p class="name">Josefina Urquiza, Data Analyst</p>
-        <h1>Datos claros para decidir mejor</h1>
-        <p>Analista de datos con formación científica y experiencia práctica en una PyME. Trabajo con Power BI, SQL y Python para convertir información dispersa en indicadores que se pueden usar.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#proyectos">Ver proyectos</a>
-          <a class="btn ghost" href="#contacto">Contacto</a>
+    <!-- EXPERIENCE -->
+
+    <section class="section experience-section" id="experiencia">
+      <div class="wrap experience-layout">
+
+        <div class="side-intro reveal">
+
+          <span class="eyebrow" data-i18n="experienceEyebrow">Recorrido profesional</span>
+
+          <h2 data-i18n="experienceTitle">
+            Experiencia en distintos ámbitos.
+          </h2>
+
+          <p data-i18n="experienceIntro">
+            Mi recorrido combina investigación científica, análisis de datos y gestión operativa. Experiencias diferentes que me permitieron desarrollar una mirada analítica e integral.
+          </p>
+
+          <span class="side-note" data-i18n="experienceNote">
+            Ciencia · Datos · Gestión
+          </span>
+
+        </div>
+
+        <div class="timeline reveal">
+
+          <article class="timeline-item">
+            <div class="timeline-date">04/2020 — 04/2026</div>
+            <h3 data-i18n="exp1Title">Investigadora · CONICET</h3>
+            <p class="timeline-place" data-i18n="exp1Place">
+              Doctorado en Ingeniería · UTN Facultad Regional Mendoza
+            </p>
+            <p data-i18n="exp1Text">
+              Participación en proyectos de investigación del Doctorado en Ingeniería, enfocados en el análisis de datos y el modelado predictivo aplicado a problemáticas ambientales.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">11/2016 — <span data-i18n="present">actualidad</span></div>
+            <h3 data-i18n="exp2Title">Administrativa · Isla Ecológica S.A.</h3>
+            <p class="timeline-place" data-i18n="exp2Place">
+              Empresa familiar · Dedicación part-time
+            </p>
+            <p data-i18n="exp2Text">
+              Dashboards en Power BI e indicadores para más de 5 clientes, automatización de reportes con Python y seguimiento de información operativa y financiera.
+            </p>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-date">05/2019 — 04/2020</div>
+            <h3 data-i18n="exp3Title">Asesora ambiental y de seguridad · Equiglob Ingeniería</h3>
+            <p data-i18n="exp3Text">
+              Participación en más de 10 estudios de impacto ambiental, integrando indicadores ambientales, sociales y económicos.
+            </p>
+          </article>
+
         </div>
       </div>
-      <svg viewBox="0 0 360 300" role="img" aria-label="Ilustración de un gráfico de barras y una línea de tendencia">
-        <rect x="0" y="0" width="360" height="300" rx="28" fill="#EFEAFB"/>
-        <rect x="42"  y="170" width="38" height="90"  rx="8" fill="#E4DBFA"/>
-        <rect x="102" y="136" width="38" height="124" rx="8" fill="#CBBBF5"/>
-        <rect x="162" y="150" width="38" height="110" rx="8" fill="#B7A3F0"/>
-        <rect x="222" y="96"  width="38" height="164" rx="8" fill="#9A80E8"/>
-        <rect x="282" y="58"  width="38" height="202" rx="8" fill="#6F4CD8"/>
-        <polyline points="61,150 121,118 181,130 241,78 301,44" fill="none" stroke="#2A2146" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="301" cy="44" r="7" fill="#2A2146"/>
-      </svg>
-    </div>
-  </div>
+    </section>
 
-  <section id="proyectos" aria-labelledby="t-proyectos">
-    <div class="wrap">
-      <h2 id="t-proyectos">Proyectos</h2>
-      <p class="lead">Tres trabajos que muestran cómo paso de los datos crudos a las decisiones: un dashboard de negocio, un flujo de integración de datos y un modelo predictivo. Cada uno tiene su repositorio completo con scripts y documentación.</p>
-      <div id="lista-proyectos"></div>
-    </div>
-  </section>
+    <!-- EDUCATION -->
 
-  <section id="trayectoria" aria-labelledby="t-trayectoria">
-    <div class="wrap about">
-      <div>
-        <h2 id="t-trayectoria">Trayectoria</h2>
-        <p>Combino investigación científica, trabajo en una PyME y herramientas de datos. Mi mirada es analítica, integral y sistemática, y busco aplicar lo que aprendí en otro ámbito: el empresarial.</p>
+    <section class="section education-section" id="formacion">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="educationEyebrow">Formación académica</span>
+            <h2 data-i18n="educationTitle">Educación</h2>
+          </div>
+
+          <p class="section-intro" data-i18n="educationIntro">
+            Formación interdisciplinaria en ingeniería, ambiente y seguridad laboral.
+          </p>
+        </div>
+
+        <div class="education-grid">
+
+          <article class="education-card reveal">
+            <div class="education-icon">✦</div>
+            <span class="education-year">2026</span>
+            <h3 data-i18n="edu1Title">Doctorado en Ingeniería</h3>
+            <p data-i18n="edu1Place">UTN · Facultad Regional Mendoza</p>
+          </article>
+
+          <article class="education-card reveal">
+            <div class="education-icon">⌖</div>
+            <span class="education-year">2019</span>
+            <h3 data-i18n="edu2Title">Licenciatura en Higiene y Seguridad Laboral</h3>
+            <p data-i18n="edu2Place">Universidad Blas Pascal</p>
+          </article>
+
+          <article class="education-card reveal">
+            <div class="education-icon">◈</div>
+            <span class="education-year">2018</span>
+            <h3 data-i18n="edu3Title">Licenciatura en Gestión Ambiental</h3>
+            <p data-i18n="edu3Place">Universidad Blas Pascal</p>
+          </article>
+
+        </div>
       </div>
-      <dl class="path">
-        <div>
-          <dt>04/2020 a 04/2026</dt>
-          <dd>Doctorado en Ingeniería, UTN FR Mendoza
-            <span>Beca CONICET. Análisis de datos ambientales y modelado predictivo.</span></dd>
-        </div>
-        <div>
-          <dt>Desde 11/2016</dt>
-          <dd>Administrativa y analista de datos, Isla Ecológica S.A.
-            <span>Indicadores de gestión, dashboards en Power BI y automatización de reportes.</span></dd>
-        </div>
-        <div>
-          <dt>2018 y 2019</dt>
-          <dd>Licenciaturas en Gestión Ambiental y en Higiene y Seguridad Laboral
-            <span>Universidad Blas Pascal.</span></dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+    </section>
 
-  <section id="herramientas" aria-labelledby="t-herramientas">
-    <div class="wrap">
-      <h2 id="t-herramientas">Herramientas</h2>
-      <p class="lead">Cada herramienta está enlazada con un proyecto donde la usé.</p>
-      <ul class="stack">
-        <li><b>Power BI</b><span>Power Query, DAX y modelado. Ver Bike Store.</span></li>
-        <li><b>SQL</b><span>SQL Server, PostgreSQL y MySQL. Ver Contabilidad.</span></li>
-        <li><b>Python</b><span>Pandas, NumPy y Scikit-learn. Ver Contabilidad y PM2.5.</span></li>
-        <li><b>R</b><span>dplyr, ggplot2 y Shiny. Ver PM2.5.</span></li>
-        <li><b>Visualización</b><span>Looker Studio, Tableau y Excel.</span></li>
-        <li><b>Git y GitHub</b><span>Control de versiones y documentación de proyectos.</span></li>
-      </ul>
-    </div>
-  </section>
+    <!-- TOOLS -->
 
-  <section id="contacto" aria-labelledby="t-contacto">
-    <div class="wrap">
-      <div class="contact">
-        <h2 id="t-contacto">Hablemos</h2>
-        <p>Busco oportunidades como analista de datos o de BI. Si querés ver más detalle de algún proyecto, escribime.</p>
-        <div class="hero-actions" id="contact-links"></div>
+    <section class="section tools-section" id="herramientas">
+      <div class="wrap">
+
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow" data-i18n="toolsEyebrow">Tecnologías y conocimientos</span>
+            <h2 data-i18n="toolsTitle">Herramientas</h2>
+          </div>
+
+          <p class="section-intro" data-i18n="toolsIntro">
+            Tecnologías aplicadas en proyectos de análisis de datos, investigación científica y gestión empresarial.
+          </p>
+        </div>
+
+        <div class="tools-grid">
+
+          <article class="tool-card reveal" style="--tool-color:#fff1d6;--tool-ink:#b17a20">
+            <div class="tool-icon">▥</div>
+            <h3>Power BI</h3>
+            <p data-i18n="toolPowerBI">Power Query, DAX, modelado de datos y desarrollo de dashboards.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#e6efff;--tool-ink:#4777b9">
+            <div class="tool-icon">SQL</div>
+            <h3 data-i18n="toolSQLTitle">SQL y bases de datos</h3>
+            <p data-i18n="toolSQL">SQL Server, PostgreSQL y MySQL. Consultas, integración, transformación y análisis.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#e4f5ec;--tool-ink:#397d5d">
+            <div class="tool-icon">Py</div>
+            <h3>Python</h3>
+            <p data-i18n="toolPython">Pandas, NumPy y Scikit-learn. Procesamiento, análisis exploratorio y modelado predictivo.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#e9e5ff;--tool-ink:#6652b8">
+            <div class="tool-icon">R</div>
+            <h3>R</h3>
+            <p data-i18n="toolR">dplyr, ggplot2 y Shiny. Análisis estadístico y visualización de datos.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#e4f4f7;--tool-ink:#39899b">
+            <div class="tool-icon">⌖</div>
+            <h3 data-i18n="toolGISTitle">GIS y análisis geoespacial</h3>
+            <p data-i18n="toolGIS">QGIS, ArcGIS, Google Earth Engine y GeoPandas. Datos espaciales, imágenes satelitales y mapas.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#fff0e8;--tool-ink:#b87551">
+            <div class="tool-icon">▤</div>
+            <h3>Excel & Google Sheets</h3>
+            <p data-i18n="toolExcel">Organización y análisis de información, reportes y seguimiento de indicadores.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#f0eaff;--tool-ink:#7256c4">
+            <div class="tool-icon">⑂</div>
+            <h3>Git & GitHub</h3>
+            <p data-i18n="toolGit">Control de versiones y documentación de proyectos.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#e6f4ff;--tool-ink:#4381b8">
+            <div class="tool-icon">✳</div>
+            <h3 data-i18n="toolAITitle">IA generativa</h3>
+            <p data-i18n="toolAI">ChatGPT, GitHub Copilot y Claude. Asistencia en programación, consultas técnicas y documentación.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--tool-color:#fceafa;--tool-ink:#a45a9c">
+            <div class="tool-icon">▦</div>
+            <h3 data-i18n="toolVizTitle">Visualización</h3>
+            <p>Looker Studio · Tableau</p>
+          </article>
+
+        </div>
+
+        <div class="learning reveal">
+          <strong data-i18n="learningLabel">En formación:</strong>
+          <span>Databricks · </span>
+          <span data-i18n="learningText">conocimientos básicos</span>
+        </div>
+
       </div>
+    </section>
+
+    <!-- CONTACT -->
+
+    <section class="contact-section" id="contacto">
+      <div class="wrap">
+
+        <div class="contact-card reveal">
+
+          <div>
+            <span class="eyebrow" data-i18n="contactEyebrow">Contacto</span>
+            <h2 data-i18n="contactTitle">¿Hablamos?</h2>
+            <p data-i18n="contactText">
+              Estoy abierta a oportunidades como Analista de Datos o BI. Si te interesa conocer más sobre mi recorrido o alguno de mis proyectos, escribime.
+            </p>
+          </div>
+
+          <div class="contact-links" id="contact-links"></div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>Josefina Urquiza · Córdoba, Argentina</span>
+      <span data-i18n="footerText">Portfolio de análisis de datos y Business Intelligence</span>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer>
-  <div class="wrap">Josefina Urquiza. Córdoba, Argentina.</div>
-</footer>
+  <script>
+    /* ==================================================
+       1. ENLACES PERSONALES
+    ================================================== */
 
-<script>
-/* ============================================================
-   CONTENIDO: lo único que hace falta editar está en este bloque
-   ============================================================ */
-const CONTACT = {
-  github:   "https://github.com/joseurquiza88",
-  linkedin: "",   // pegá acá la URL de tu LinkedIn
-  email:    "",   // pegá acá tu email
-  cv:       ""    // por ejemplo: "assets/CV-Josefina-Urquiza.pdf"
-};
+    const CONTACT = {
+      github: "https://github.com/joseurquiza88",
+      linkedin: "https://www.linkedin.com/in/josefina-urquizap/",
+      email: "josefina.urquizap@gmail.com",
+      cv: "CV_Josefina Urquiza.pdf",
+      cvEn: "CV_Josefina Urquiza_EN.pdf"
+    };
 
-const PROJECTS = [
-  {
-    title: "Bike Store: análisis de ventas y desempeño comercial",
-    context: "Dashboard interactivo de Power BI, de 6 páginas, para evaluar el desempeño de una cadena de 3 tiendas de bicicletas en Estados Unidos (2016 a 2018).",
-    result: "Una sola tienda concentra cerca del 70% de los ingresos y el 31,7% de los pedidos completados se entregó con retraso.",
-    role: "Proyecto en equipo, Grupo de Trabajo de Data Analytics de Blur Consulting.",
-    tags: ["Power BI", "DAX", "Power Query", "Modelo estrella"],
-    repo: "https://github.com/joseurquiza88/bike-store-business-intelligence",
-    slides: [
-      { src: "assets/bike-store/1.png", caption: "Resumen ejecutivo" },
-      { src: "assets/bike-store/2.png", caption: "Tiendas y vendedores" },
-      { src: "assets/bike-store/3.png", caption: "Productos y categorías" },
-      { src: "assets/bike-store/4.png", caption: "Clientes" },
-      { src: "assets/bike-store/5.png", caption: "Pedidos y envíos" },
-      { src: "assets/bike-store/6.png", caption: "Inventario" }
-    ]
-  },
-  {
-    title: "Contabilidad: integración y análisis de información contable",
-    context: "Flujo ETL que convierte tickets en fotos, extractos bancarios en PDF y registros contables en datos estructurados dentro de PostgreSQL, con consultas SQL, dashboards y una aplicación web.",
-    result: null, // cuando tengas una cifra concreta, escribila acá entre comillas
-    role: "",
-    tags: ["Python", "OCR", "PostgreSQL", "SQL", "ETL"],
-    repo: "https://github.com/joseurquiza88/Data_Analytics/tree/main/Contabilidad_Empresa",
-    slides: [
-      { src: "assets/contabilidad/1.png", caption: "Esquema del flujo de datos" }
-    ]
-  },
-  {
-    title: "Predicción de PM2.5 en áreas urbanas de América Latina",
-    context: "Modelos estadísticos y de Machine Learning que combinan información satelital, estaciones de monitoreo y variables meteorológicas. Forma parte de mi tesis doctoral en la UTN FR Mendoza.",
-    result: "Estimaciones espaciales a 1 km de resolución, con más de 10.000 registros espacio-temporales de 6 ciudades y más de 12 modelos evaluados.",
-    role: "Investigación de doctorado con beca CONICET.",
-    tags: ["Python", "R", "Machine Learning", "Datos geoespaciales"],
-    repo: "https://github.com/joseurquiza88/Prediccion-AQ-LatAm",
-    slides: [
-      { src: "assets/pm25/1.png", caption: "Mapa de concentraciones estimadas" }
-    ]
-  }
-];
-/* ============================================================ */
 
-function placeholder(caption, path) {
-  const svg =
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
-    '<rect width="800" height="500" fill="#EFEAFB"/>' +
-    '<rect x="40" y="40" width="720" height="420" rx="18" fill="none" stroke="#B7A3F0" stroke-width="3" stroke-dasharray="10 10"/>' +
-    '<text x="400" y="235" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="30" font-weight="600" fill="#4F32A8">' + caption + '</text>' +
-    '<text x="400" y="285" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="20" fill="#625A7D">Imagen pendiente: guardala como ' + path + '</text>' +
-    '</svg>';
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
+    /* ==================================================
+       2. TEXTOS EN ESPAÑOL E INGLÉS
+    ================================================== */
 
-function renderProject(p, index) {
-  const flip = index % 2 === 1 ? " flip" : "";
-  const single = p.slides.length === 1 ? " single" : "";
-  const result = p.result
-    ? '<div class="result"><strong>Resultado</strong>' + p.result + '</div>'
-    : '<div class="result pending"><strong>Resultado pendiente</strong>Agregar una cifra o hallazgo concreto de este proyecto.</div>';
-  const role = p.role ? '<p class="role">' + p.role + '</p>' : "";
-  const tags = p.tags.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-  const dots = p.slides.map(function (s, i) {
-    return '<button type="button" aria-label="Ver imagen ' + (i + 1) + ': ' + s.caption + '"' + (i === 0 ? ' aria-current="true"' : "") + '></button>';
-  }).join("");
+    const TRANSLATIONS = {
 
-  return (
-    '<article class="project' + flip + '" data-index="' + index + '">' +
-      '<div class="media">' +
-        '<div class="carousel' + single + '" role="group" aria-roledescription="carrusel" aria-label="Imágenes de ' + p.title + '">' +
-          '<div class="frame"><img alt="" src=""></div>' +
-          '<p class="caption" aria-live="polite"></p>' +
-          '<div class="controls">' +
-            '<button type="button" class="prev" aria-label="Imagen anterior">&#8249;</button>' +
-            '<div class="dots">' + dots + '</div>' +
-            '<button type="button" class="next" aria-label="Imagen siguiente">&#8250;</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="text">' +
-        '<h3>' + p.title + '</h3>' +
-        '<p class="context">' + p.context + '</p>' +
-        result + role +
-        '<ul class="tags">' + tags + '</ul>' +
-        '<a class="btn" href="' + p.repo + '" target="_blank" rel="noopener">Ver proyecto en GitHub</a>' +
-      '</div>' +
-    '</article>'
-  );
-}
+      es: {
+        navProjects: "Proyectos",
+        navExperience: "Experiencia",
+        navEducation: "Formación",
+        navTools: "Herramientas",
+        navContact: "Contacto ↗",
 
-function initCarousel(article, project) {
-  const img = article.querySelector("img");
-  const cap = article.querySelector(".caption");
-  const dots = article.querySelectorAll(".dots button");
-  const carousel = article.querySelector(".carousel");
-  let current = 0;
+        heroEyebrow: "Portfolio · Córdoba, Argentina",
+        heroRole: "Analista de datos | Business Intelligence",
+        heroTitle: 'Una mirada <em>integral</em> de los datos.',
+        heroCopy: "Analista de datos con formación en ingeniería y experiencia en investigación científica y gestión operativa. Mi trabajo se centra en transformar datos de distintas fuentes en información estructurada y útil para comprender fenómenos, identificar patrones y acompañar la toma de decisiones. Combino una mirada analítica e integral con herramientas de análisis, visualización y automatización",
+        heroButtonProjects: "Explorar proyectos",
+        heroButtonContact: "Contactarme",
+        visualTitle: "Del dato al análisis.",
+        visualSubtitle: "Integrar · Explorar · Modelar · Comunicar",
+        floatingNote: "fuentes integradas",
 
-  function show(i) {
-    current = (i + project.slides.length) % project.slides.length;
-    const s = project.slides[current];
-    img.onerror = function () { img.onerror = null; img.src = placeholder(s.caption, s.src); };
-    img.src = s.src;
-    img.alt = s.caption + " (" + project.title + ")";
-    cap.textContent = s.caption + (project.slides.length > 1 ? " (" + (current + 1) + " de " + project.slides.length + ")" : "");
-    dots.forEach(function (d, k) { d.setAttribute("aria-current", k === current ? "true" : "false"); });
-  }
+        projectsEyebrow: "Trabajo seleccionado",
+        projectsTitle: "Proyectos",
+        projectsIntro: "Distintas etapas del trabajo con datos: recopilación, integración y procesamiento de información, análisis, modelado y comunicación de resultados.",
 
-  article.querySelector(".prev").addEventListener("click", function () { show(current - 1); });
-  article.querySelector(".next").addEventListener("click", function () { show(current + 1); });
-  dots.forEach(function (d, k) { d.addEventListener("click", function () { show(k); }); });
-  carousel.setAttribute("tabindex", "0");
-  carousel.addEventListener("keydown", function (e) {
-    if (e.key === "ArrowLeft") { show(current - 1); }
-    if (e.key === "ArrowRight") { show(current + 1); }
-  });
-  show(0);
-}
+        experienceEyebrow: "Recorrido profesional",
+        experienceTitle: "Experiencia en distintos ámbitos.",
+        experienceIntro: "Mi recorrido combina investigación científica, análisis de datos y gestión operativa. Experiencias diferentes que me permitieron desarrollar una mirada analítica e integral.",
+        experienceNote: "Ciencia · Datos · Gestión",
+        present: "actualidad",
 
-const list = document.getElementById("lista-proyectos");
-list.innerHTML = PROJECTS.map(renderProject).join("");
-list.querySelectorAll("article").forEach(function (a) {
-  initCarousel(a, PROJECTS[Number(a.dataset.index)]);
-});
+        exp1Title: "Investigadora · CONICET",
+        exp1Place: "Doctorado en Ingeniería · UTN Facultad Regional Mendoza",
+        exp1Text: "Integración y análisis de datos de más de 10 fuentes y evaluación de más de 12 modelos estadísticos y de Machine Learning.",
 
-const links = document.getElementById("contact-links");
-const items = [
-  { url: CONTACT.linkedin, label: "LinkedIn", primary: true },
-  { url: CONTACT.email ? "mailto:" + CONTACT.email : "", label: "Email", primary: true },
-  { url: CONTACT.github, label: "GitHub", primary: false },
-  { url: CONTACT.cv, label: "Descargar CV", primary: false }
-];
-links.innerHTML = items.filter(function (i) { return i.url; }).map(function (i) {
-  return '<a class="btn' + (i.primary ? "" : " ghost") + '" href="' + i.url + '"' + (i.url.indexOf("http") === 0 ? ' target="_blank" rel="noopener"' : "") + ">" + i.label + "</a>";
-}).join("");
-</script>
+        exp2Title: "Administrativa · Isla Ecológica S.A.",
+        exp2Place: "Empresa familiar · Dedicación part-time",
+        exp2Text: "Dashboards en Power BI e indicadores para más de 5 clientes, automatización de reportes con Python y seguimiento de información operativa y financiera.",
+
+        exp3Title: "Asesora ambiental y de seguridad · Equiglob Ingeniería",
+        exp3Text: "Participación en más de 10 estudios de impacto ambiental, integrando indicadores ambientales, sociales y económicos.",
+
+        educationEyebrow: "Formación académica",
+        educationTitle: "Educación",
+        educationIntro: "Formación interdisciplinaria en ingeniería, ambiente y seguridad laboral.",
+        edu1Title: "Doctorado en Ingeniería",
+        edu1Place: "UTN · Facultad Regional Mendoza",
+        edu2Title: "Licenciatura en Higiene y Seguridad Laboral",
+        edu2Place: "Universidad Blas Pascal",
+        edu3Title: "Licenciatura en Gestión Ambiental",
+        edu3Place: "Universidad Blas Pascal",
+
+        toolsEyebrow: "Tecnologías y conocimientos",
+        toolsTitle: "Herramientas",
+        toolsIntro: "Tecnologías aplicadas en proyectos de análisis de datos, investigación científica y gestión empresarial.",
+
+        toolPowerBI: "Power Query, DAX, modelado de datos y desarrollo de dashboards.",
+        toolSQLTitle: "SQL y bases de datos",
+        toolSQL: "SQL Server, PostgreSQL y MySQL. Consultas, integración, transformación y análisis.",
+        toolPython: "Pandas, NumPy y Scikit-learn. Procesamiento, análisis exploratorio y modelado predictivo.",
+        toolR: "dplyr, ggplot2 y Shiny. Análisis estadístico y visualización de datos.",
+        toolGISTitle: "GIS y análisis geoespacial",
+        toolGIS: "QGIS, ArcGIS, Google Earth Engine y GeoPandas. Datos espaciales, imágenes satelitales y mapas.",
+        toolExcel: "Organización y análisis de información, reportes y seguimiento de indicadores.",
+        toolGit: "Control de versiones y documentación de proyectos.",
+        toolAITitle: "IA generativa",
+        toolAI: "ChatGPT, GitHub Copilot y Claude. Asistencia en programación, consultas técnicas y documentación.",
+        toolVizTitle: "Visualización",
+
+        learningLabel: "En formación:",
+        learningText: "conocimientos básicos",
+
+        contactEyebrow: "Contacto",
+        contactTitle: "¿Hablamos?",
+        contactText: "Estoy abierta a oportunidades como Analista de Datos o BI. Si te interesa conocer más sobre mi recorrido o alguno de mis proyectos, escribime.",
+
+        footerText: "Portfolio de análisis de datos y Business Intelligence",
+
+        projectResult: "Resultado",
+        projectGithub: "Ver proyecto en GitHub",
+        projectNumber: "PROYECTO",
+        miniProjectsEyebrow: "Exploración y desarrollo",
+        miniProjectsTitle: "Mini proyectos y experimentos",
+        miniProjectsIntro: "Otras iniciativas y herramientas personales que desarrollo para explorar tecnologías, automatizar tareas y resolver pequeñas necesidades.",
+
+        miniProjectExtension: "Extensión de Chrome",
+        miniProjectWebDashboard: "Dashboard web",
+        miniProjectTechnicalPractice: "Práctica técnica",
+
+        miniKnowledgeHubDescription: "Surgió de la necesidad de guardar recursos interesantes para consultar más adelante. Permite organizar enlaces sobre cursos, LinkedIn y otros temas, asignar prioridades y agregar notas.",
+
+        miniApplicationDashboardTitle: "Dashboard de seguimiento de postulaciones",
+        miniApplicationDashboardDescription: "Dashboard interactivo para centralizar y analizar información sobre postulaciones. Conectado a una base de datos en Google Sheets mediante Google Apps Script.",
+
+        miniSQLTitle: "Prácticas de SQL",
+        miniSQLDescription: "Espacio de práctica para fortalecer habilidades en SQL y gestión de bases de datos. Incluye consultas, combinación de tablas, subconsultas, funciones de agregación, CTEs y análisis de información utilizando distintos conjuntos de datos.",
+
+        miniProjectAIAssisted: "Proyecto personal · Desarrollo asistido por IA",
+        miniProjectLearning: "Práctica personal · Aprendizaje continuo",
+        miniProjectGithub: "Ver en GitHub",
+      },
+
+      en: {
+        navProjects: "Projects",
+        navExperience: "Experience",
+        navEducation: "Education",
+        navTools: "Tools",
+        navContact: "Contact ↗",
+
+        heroEyebrow: "Portfolio · Córdoba, Argentina",
+        heroRole: "Data Analyst | Business Intelligence",
+        heroTitle: 'A comprehensive <em>perspective</em> on data.',
+        heroCopy: "Data Analyst with an engineering background and experience in scientific research and operational management. My work focuses on transforming data from multiple sources into structured, meaningful information to understand phenomena, identify patterns, and support decision-making. I bring an analytical and holistic perspective, combining data analysis, visualization, and automation tools.",
+        heroButtonProjects: "Explore projects",
+        heroButtonContact: "Get in touch",
+        visualTitle: "From data to insights.",
+        visualSubtitle: "Integrate · Explore · Model · Communicate",
+        floatingNote: "integrated sources",
+
+        projectsEyebrow: "Selected work",
+        projectsTitle: "Projects",
+        projectsIntro: "Different stages of working with data: data collection, integration and processing, analysis, modeling, and communicating results.",
+
+        experienceEyebrow: "Professional background",
+        experienceTitle: "Experience across different fields.",
+        experienceIntro: "My background combines scientific research, data analysis, and operational management. These different experiences have helped me develop an analytical and comprehensive perspective.",
+        experienceNote: "Science · Data · Management",
+        present: "present",
+
+        exp1Title: "Researcher · CONICET",
+        exp1Place: "PhD in Engineering · UTN Mendoza Regional Faculty",
+        exp1Text: "Integrated and analyzed data from more than 10 sources and evaluated over 12 statistical and Machine Learning models.",
+
+        exp2Title: "Administrative Assistant · Isla Ecológica S.A.",
+        exp2Place: "Family-owned business · Part-time",
+        exp2Text: "Developed Power BI dashboards and indicators for more than 5 clients, automated reports with Python, and monitored operational and financial information.",
+
+        exp3Title: "Environmental and Occupational Safety Consultant · Equiglob Ingeniería",
+        exp3Text: "Contributed to more than 10 environmental impact assessments, integrating environmental, social, and economic indicators.",
+
+        educationEyebrow: "Academic background",
+        educationTitle: "Education",
+        educationIntro: "Interdisciplinary education in engineering, environmental management, and occupational safety.",
+        edu1Title: "PhD in Engineering",
+        edu1Place: "UTN · Mendoza Regional Faculty",
+        edu2Title: "Bachelor's Degree in Occupational Health and Safety",
+        edu2Place: "Universidad Blas Pascal",
+        edu3Title: "Bachelor's Degree in Environmental Management",
+        edu3Place: "Universidad Blas Pascal",
+
+        toolsEyebrow: "Technologies and skills",
+        toolsTitle: "Tools",
+        toolsIntro: "Technologies used in data analytics projects, scientific research, and business management.",
+
+        toolPowerBI: "Power Query, DAX, data modeling, and dashboard development.",
+        toolSQLTitle: "SQL and databases",
+        toolSQL: "SQL Server, PostgreSQL, and MySQL. Queries, integration, transformation, and analysis.",
+        toolPython: "Pandas, NumPy, and Scikit-learn. Data processing, exploratory analysis, and predictive modeling.",
+        toolR: "dplyr, ggplot2, and Shiny. Statistical analysis and data visualization.",
+        toolGISTitle: "GIS and geospatial analysis",
+        toolGIS: "QGIS, ArcGIS, Google Earth Engine, and GeoPandas. Spatial data, satellite imagery, and maps.",
+        toolExcel: "Data organization and analysis, reporting, and KPI monitoring.",
+        toolGit: "Version control and project documentation.",
+        toolAITitle: "Generative AI",
+        toolAI: "ChatGPT, GitHub Copilot, and Claude. Support for programming, technical queries, and documentation.",
+        toolVizTitle: "Visualization",
+
+        learningLabel: "Currently learning:",
+        learningText: "basic knowledge",
+
+        contactEyebrow: "Contact",
+        contactTitle: "Let's talk!",
+        contactText: "I am open to Data Analyst and BI opportunities. If you would like to learn more about my background or projects, feel free to get in touch.",
+
+        footerText: "Data Analytics and Business Intelligence Portfolio",
+
+        projectResult: "Outcome",
+        projectGithub: "View project on GitHub",
+        projectNumber: "PROJECT",
+
+        miniProjectsEyebrow: "Exploration and development",
+        miniProjectsTitle: "Mini projects and experiments",
+        miniProjectsIntro: "Other personal initiatives and tools I develop to explore technologies, automate tasks, and solve practical needs.",
+
+        miniProjectExtension: "Chrome Extension",
+        miniProjectWebDashboard: "Web Dashboard",
+        miniProjectTechnicalPractice: "Technical Practice",
+
+        miniKnowledgeHubDescription: "Created to save useful resources for future reference. It allows users to organize links about courses, LinkedIn, and other topics, set priorities, and add notes.",
+
+        miniApplicationDashboardTitle: "Job Application Tracking Dashboard",
+        miniApplicationDashboardDescription: "Interactive dashboard to centralize and analyze job application data. Connected to a Google Sheets database through Google Apps Script.",
+
+        miniSQLTitle: "SQL Practice",
+        miniSQLDescription: "A practice space to strengthen SQL and database management skills. Includes queries, joins, subqueries, aggregate functions, CTEs, and data analysis using different datasets.",
+
+        miniProjectAIAssisted: "Personal project · AI-assisted development",
+        miniProjectLearning: "Personal practice · Continuous learning",
+        miniProjectGithub: "View on GitHub",
+      }
+    };
+
+
+    /* ==================================================
+       3. PROYECTOS
+    ================================================== */
+
+    const PROJECTS = [
+
+      {
+        title: {
+          es: "Predicción de contaminación atmosférica en centros urbanos de América Latina",
+          en: "Air pollution prediction in urban areas of Latin America"
+        },
+
+        context: {
+          es: "Evaluación de modelos predictivos para estimar las concentraciones de PM2.5 y analizar la variabilidad espacio-temporal de la contaminación atmosférica. El trabajo integró datos de distintas fuentes, incluyendo información satelital, mediciones de estaciones de monitoreo, variables meteorológicas y datos de uso y cobertura del suelo.",
+          en: "Evaluation of predictive models to estimate PM2.5 concentrations and analyze the spatiotemporal variability of air pollution. The project integrated data from different sources, including satellite information, monitoring station measurements, meteorological variables, and land use and land cover data."
+        },
+
+        result: {
+          es: "Generación de mapas de concentraciones con una resolución espacial de 1 km para seis ciudades y evaluación de más de 12 modelos.",
+          en: "Generation of concentration maps at a 1 km spatial resolution for six cities and evaluation of more than 12 models."
+        },
+
+        role: {
+          es: "Proyecto desarrollado en el marco del Doctorado en Ingeniería (orientación civil-ambiental), con beca CONICET.",
+          en: "Project developed as part of a PhD in Engineering (civil and environmental focus), supported by a CONICET scholarship."
+        },
+
+        tags: ["Python", "R", "Machine Learning", "Geospatial Data", "QGIS", "SQL"],
+
+        repo: "https://github.com/joseurquiza88/Prediccion-AQ-LatAm",
+
+        slides: [
+          { src: "assets/pm25/1.png", caption: { es: "Presentación", en: "Presentation" } },
+          { src: "assets/pm25/2.png", caption: { es: "Objetivo general del proyecto", en: "Project overview" } },
+          { src: "assets/pm25/3.png", caption: { es: "Objetivos específicos del proyecto", en: "Specific project objectives" } },
+          { src: "assets/pm25/4.png", caption: { es: "Mapa de concentraciones estimadas", en: "Estimated concentration map" } },
+          { src: "assets/pm25/5.png", caption: { es: "Análisis de resultados", en: "Results analysis" } },
+          { src: "assets/pm25/6.png", caption: { es: "Evaluación de modelos", en: "Model evaluation" } }
+        ]
+      },
+
+      {
+        title: {
+          es: "Integración y análisis de información contable en una PyME",
+          en: "Integration and analysis of accounting information in a small business"
+        },
+
+        context: {
+          es: "Desarrollo de un flujo ETL para integrar, procesar y estructurar información contable y financiera proveniente de distintas fuentes. Mediante Python, PostgreSQL y Power BI, el proyecto busca sistematizar procesos, automatizar reportes y facilitar el análisis de información para el seguimiento financiero y la gestión de la empresa.",
+          en: "Development of an ETL workflow to integrate, process, and structure accounting and financial information from different sources. Using Python, PostgreSQL, and Power BI, the project aims to systematize processes, automate reports, and support financial monitoring and business management."
+        },
+
+        result: {
+          es: "Se redujo en un 90% el tiempo de elaboración del reporte mensual destinado a un especialista externo.",
+          en: "The time required to prepare the monthly report for an external specialist was reduced by 90%."
+        },
+
+        role: {
+          es: "Proyecto personal desarrollado y aplicado en una PyME.",
+          en: "Personal project developed and applied in a small business."
+        },
+
+        tags: ["Python", "Power BI", "SQL", "ETL", "Automation"],
+
+        repo: "https://github.com/joseurquiza88/Data_Analytics/tree/main/Contabilidad_Empresa",
+
+        slides: [
+          { src: "assets/contabilidad/1.png", caption: { es: "Presentación", en: "Presentation" } },
+          { src: "assets/contabilidad/2.png", caption: { es: "Esquema del flujo del proyecto", en: "Project workflow" } },
+          { src: "assets/contabilidad/3.png", caption: { es: "Estado de situación financiera", en: "Statement of financial position" } },
+          { src: "assets/contabilidad/4.png", caption: { es: "Análisis vertical", en: "Vertical analysis" } },
+          { src: "assets/contabilidad/6.png", caption: { es: "Análisis financiero", en: "Financial analysis" } },
+        { src: "assets/contabilidad/6.png", caption: { es: "Vista del dashboardb", en: "Financial analysis" } }
+        ]
+      },
+
+      {
+        title: {
+          es: "Bike Store: Rendimiento comercial y oportunidades de crecimiento",
+          en: "Bike Store: Sales performance and growth opportunities"
+        },
+
+        context: {
+          es: "Análisis del desempeño comercial de una cadena de tres tiendas de bicicletas en Estados Unidos, a partir de datos de ventas, productos, clientes, vendedores e inventario correspondientes al período 2016–2018.",
+          en: "Analysis of the business performance of a three-store bicycle retail chain in the United States, using sales, product, customer, staff, and inventory data from 2016 to 2018."
+        },
+
+        result: {
+          es: "Una sola tienda concentra cerca del 70% de los ingresos y el 31,7% de los pedidos completados se entregó con retraso.",
+          en: "One store accounts for approximately 70% of revenue, while 31.7% of completed orders were delivered late."
+        },
+
+        role: {
+          es: "Proyecto final del Grupo de Trabajo de Data Analytics de Blur Consulting.",
+          en: "Final project for the Data Analytics Working Group at Blur Consulting."
+        },
+
+        tags: ["Power BI", "DAX", "Power Query", "Star Schema", "Business Intelligence"],
+
+        repo: "https://github.com/joseurquiza88/bike-store-business-intelligence",
+
+        slides: [
+          { src: "assets/bike-store/1.png", caption: { es: "Resumen ejecutivo", en: "Executive summary" } },
+          { src: "assets/bike-store/2.png", caption: { es: "Tiendas y vendedores", en: "Stores and staff" } },
+          { src: "assets/bike-store/3.png", caption: { es: "Productos y categorías", en: "Products and categories" } },
+          { src: "assets/bike-store/4.png", caption: { es: "Clientes", en: "Customers" } },
+          { src: "assets/bike-store/5.png", caption: { es: "Pedidos y envíos", en: "Orders and shipping" } },
+          { src: "assets/bike-store/6.png", caption: { es: "Inventario", en: "Inventory" } },
+          { src: "assets/bike-store/7.png", caption: { es: "Hallazgos", en: "Findings" } },
+          { src: "assets/bike-store/8.png", caption: { es: "Recomendaciones", en: "Recommendations" } }
+        ]
+      },
+
+      {
+        title: {
+          es: "Análisis de transacciones bancarias y patrones asociados a fraude",
+          en: "Bank transaction analysis and fraud-related patterns"
+        },
+
+        context: {
+          es: "Preparación, validación y análisis de un dataset sintético de un millón de transacciones bancarias mediante SQL Server. El proyecto abarcó el perfilamiento y limpieza de datos, el diseño e implementación de un modelo dimensional en estrella y el desarrollo de consultas SQL para explorar la distribución de las operaciones y comparar transacciones etiquetadas como fraude y legítimas.",
+          en: "Preparation, validation, and analysis of a synthetic dataset containing one million bank transactions using SQL Server. The project included data profiling and cleaning, the design and implementation of a star schema dimensional model, and SQL queries to explore transaction distributions and compare records labeled as fraudulent and legitimate."
+        },
+
+        result: {
+          es: "Se identificó que aproximadamente el 5% de las transacciones estaba etiquetado como fraude, representando cerca del 6% del importe total. El análisis permitió comparar tasas, volúmenes e importes desde distintas perspectivas.",
+          en: "Approximately 5% of transactions were labeled as fraudulent, representing around 6% of the total transaction amount. The analysis enabled comparisons of rates, volumes, and amounts from different perspectives."
+        },
+
+        role: {
+          es: "Proyecto final de la primera etapa de SQL del Grupo de Trabajo de Data Analytics & BI de Blur Consulting.",
+          en: "Final project for the first SQL stage of the Data Analytics & BI Working Group at Blur Consulting."
+        },
+
+        tags: ["SQL Server", "SQL", "Dimensional Modeling", "Star Schema", "Data Analytics", "Data Quality"],
+
+        repo: "https://github.com/joseurquiza88/Proyectos-SQL/tree/59d2ce479eefea5e4c7cbe1822310af5f6e133a9/SQL_Server/Proyectos_finales",
+
+        slides: [
+          { src: "assets/bank-fraud/1.png", caption: { es: "Proyecto final del Grupo de Trabajo de Data Analytics de Blur Consulting.", en: "Final project for the Data Analytics Working Group at Blur Consulting" } }
+        ]
+      }
+
+    ];
+        /* ==================================================
+       3.1 MINI PROYECTOS
+    ================================================== */
+
+    const MINI_PROJECTS = [
+
+      {
+        title: {
+          es: "My Knowledge Hub",
+          en: "My Knowledge Hub"
+        },
+
+        type: "miniProjectExtension",
+
+        description: {
+          es: "Extensión de Chrome para guardar recursos interesantes y organizarlos por categorías. Permite asignar prioridades y agregar notas para facilitar su consulta posterior.",
+          en: "Chrome extension to save useful resources and organize them by category. It allows users to set priorities and add notes for easier reference later."
+        },
+
+        footer: "miniProjectAI",
+
+        image: "assets/mini-proyectos/knowledge-hub.png",
+
+        repo: "https://github.com/joseurquiza88/IA_Test/tree/27e1ec7b64addbfd67ea3a3e2375b1895c5358ab/Extension%20Google"
+      },
+
+      {
+        title: {
+          es: "Dashboard de seguimiento de postulaciones",
+          en: "Job Application Tracking Dashboard"
+        },
+
+        type: "miniProjectDashboard",
+
+        description: {
+          es: "Dashboard interactivo para centralizar y analizar información sobre búsquedas laborales y postulaciones. Conectado a Google Sheets mediante Google Apps Script, permite visualizar indicadores y explorar requisitos, herramientas, modalidades de trabajo y compatibilidad ATS.",
+          en: "Interactive dashboard to centralize and analyze job search and application data. Connected to Google Sheets through Google Apps Script, it provides indicators and insights into job requirements, tools, work arrangements, and ATS compatibility."
+        },
+
+        footer: "miniProjectAI",
+
+        image: "assets/mini-proyectos/dashboard-postulaciones.png",
+
+        repo: ""
+      },
+
+      {
+        title: {
+          es: "Prácticas de SQL",
+          en: "SQL Practice Lab"
+        },
+
+        type: "miniProjectSQL",
+
+        description: {
+          es: "Espacio de práctica y aprendizaje orientado a consultas SQL y gestión de bases de datos. Incluye ejercicios con joins, subconsultas, funciones de agregación, CTEs y análisis de distintos conjuntos de datos.",
+          en: "A practice and learning space focused on SQL queries and database management. It includes exercises with joins, subqueries, aggregate functions, CTEs, and analysis of different datasets."
+        },
+
+        footer: "miniProjectLearning",
+
+        image: "",
+
+        repo: "URL_DE_TU_REPOSITORIO_SQL"
+      }
+
+    ];
+
+
+
+    /* ==================================================
+       4. FUNCIONES AUXILIARES
+    ================================================== */
+
+    let currentLanguage = "es";
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, function(char) {
+        return {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        }[char];
+      });
+    }
+
+
+    /* ==================================================
+       5. RENDERIZAR PROYECTOS
+    ================================================== */
+
+    function renderProject(project, index) {
+
+      const language = currentLanguage;
+      const slides = project.slides || [];
+
+      const dots = slides.map((slide, i) =>
+        `<button type="button"
+          aria-label="${language === "es" ? "Ver imagen" : "View image"} ${i + 1}"
+          ${i === 0 ? 'aria-current="true"' : ""}
+        ></button>`
+      ).join("");
+
+      const tags = project.tags.map(tag =>
+        `<li>${escapeHTML(tag)}</li>`
+      ).join("");
+
+      const media = slides.length
+        ? `
+          <div class="project-media">
+            <div class="carousel ${slides.length <= 1 ? "single" : ""}"
+              role="group"
+              aria-roledescription="carousel">
+
+              <div class="frame">
+                <img alt="" loading="lazy">
+              </div>
+
+              <p class="caption" aria-live="polite"></p>
+
+              <div class="controls">
+                <button type="button" class="prev" aria-label="Previous image">‹</button>
+                <div class="dots">${dots}</div>
+                <button type="button" class="next" aria-label="Next image">›</button>
+              </div>
+
+            </div>
+          </div>
+        `
+        : "";
+
+      return `
+        <article class="project reveal" data-index="${index}">
+
+          ${media}
+
+          <div class="project-copy">
+
+            <span class="project-number">
+              ${TRANSLATIONS[language].projectNumber} 0${index + 1}
+            </span>
+
+            <h3>${escapeHTML(project.title[language])}</h3>
+
+            <p class="context">
+              ${escapeHTML(project.context[language])}
+            </p>
+
+            <div class="result">
+              <strong>${TRANSLATIONS[language].projectResult}</strong>
+              ${escapeHTML(project.result[language])}
+            </div>
+
+            <p class="role">
+              ${escapeHTML(project.role[language])}
+            </p>
+
+            <ul class="tags">${tags}</ul>
+
+            <a class="project-link"
+              href="${escapeHTML(project.repo)}"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              ${TRANSLATIONS[language].projectGithub}
+              <span>↗</span>
+
+            </a>
+
+          </div>
+        </article>
+      `;
+    }
+
+        /* ==================================================
+       5.1 RENDERIZAR MINI PROYECTOS
+    ================================================== */
+
+    function renderMiniProjects() {
+
+      const language = currentLanguage;
+
+      const container = document.getElementById("mini-projects-list");
+
+      if (!container) return;
+
+      container.innerHTML = MINI_PROJECTS.map(project => {
+
+        const image = project.image
+          ? `
+            <div class="mini-card-image">
+              <img
+                src="${escapeHTML(project.image)}"
+                alt="${escapeHTML(project.title[language])}"
+                loading="lazy"
+              >
+            </div>
+          `
+          : "";
+
+        const repoLink = project.repo
+          ? `
+            <a class="mini-github"
+              href="${escapeHTML(project.repo)}"
+              target="_blank"
+              rel="noopener noreferrer">
+              <i class="fab fa-github"></i>
+              ${TRANSLATIONS[language].miniProjectGithub} ↗
+            </a>
+          `
+          : "";
+
+        return `
+          <article class="mini-card">
+
+            <div class="mini-card-top">
+              <div class="mini-icon">🧩</div>
+              <span class="mini-type">
+                ${TRANSLATIONS[language][project.type]}
+              </span>
+            </div>
+
+            ${image}
+
+            <h3>${escapeHTML(project.title[language])}</h3>
+
+            <p>${escapeHTML(project.description[language])}</p>
+
+            <div class="mini-footer">
+              ${TRANSLATIONS[language][project.footer]}
+            </div>
+
+            ${repoLink}
+
+          </article>
+        `;
+
+      }).join("");
+    }
+
+
+    /* ==================================================
+       6. CARRUSELES
+    ================================================== */
+
+    function placeholder(caption, path) {
+
+      const safeCaption = escapeHTML(caption);
+      const safePath = escapeHTML(path);
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+          <rect width="800" height="500" fill="#f0eef8"/>
+          <rect x="35" y="35" width="730" height="430" rx="22"
+            fill="none" stroke="#b9a9ee" stroke-width="3"
+            stroke-dasharray="10 10"/>
+          <text x="400" y="225" text-anchor="middle"
+            font-family="Arial" font-size="30" font-weight="bold"
+            fill="#6248c5">${safeCaption}</text>
+          <text x="400" y="275" text-anchor="middle"
+            font-family="Arial" font-size="18"
+            fill="#77758d">Check file: ${safePath}</text>
+        </svg>
+      `;
+
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+
+    function initCarousel(article, project) {
+
+      const slides = project.slides || [];
+
+      if (!slides.length) return;
+
+      const img = article.querySelector("img");
+      const caption = article.querySelector(".caption");
+      const dots = article.querySelectorAll(".dots button");
+
+      let current = 0;
+
+      function show(index) {
+
+        current = (index + slides.length) % slides.length;
+
+        const slide = slides[current];
+        const language = currentLanguage;
+        const slideCaption = slide.caption[language];
+
+        img.onerror = function() {
+          img.onerror = null;
+          img.src = placeholder(slideCaption, slide.src);
+        };
+
+        img.src = slide.src;
+        img.alt = slideCaption + " — " + project.title[language];
+
+        caption.textContent = slideCaption +
+          (slides.length > 1 ? ` (${current + 1} / ${slides.length})` : "");
+
+        dots.forEach((dot, i) => {
+          dot.setAttribute("aria-current", i === current ? "true" : "false");
+        });
+      }
+
+      const previous = article.querySelector(".prev");
+      const next = article.querySelector(".next");
+
+      if (previous) {
+        previous.addEventListener("click", () => show(current - 1));
+      }
+
+      if (next) {
+        next.addEventListener("click", () => show(current + 1));
+      }
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener("click", () => show(i));
+      });
+
+      show(0);
+    }
+
+
+    /* ==================================================
+       7. RENDERIZAR CONTACTO
+    ================================================== */
+
+    function renderContact() {
+
+      const language = currentLanguage;
+
+      const items = [
+        {
+          url: CONTACT.linkedin,
+          label: "LinkedIn",
+          primary: true,
+          external: true
+        },
+        {
+          url: CONTACT.email ? "mailto:" + CONTACT.email : "",
+          label: "Email",
+          primary: true
+        },
+        {
+          url: CONTACT.github,
+          label: "GitHub",
+          external: true
+        },
+        {
+          url: CONTACT.cv,
+          label: language === "es" ? "CV en español" : "Resume in Spanish",
+          download: true
+        },
+        {
+          url: CONTACT.cvEn,
+          label: language === "es" ? "CV en inglés" : "Resume in English",
+          download: true
+        }
+      ];
+
+      document.getElementById("contact-links").innerHTML = items
+        .filter(item => item.url)
+        .map(item => `
+          <a class="button ${item.primary ? "primary" : "secondary"}"
+            href="${escapeHTML(item.url)}"
+            ${item.external ? 'target="_blank" rel="noopener noreferrer"' : ""}
+            ${item.download ? "download" : ""}>
+            ${escapeHTML(item.label)}
+            ${item.external ? "↗" : ""}
+          </a>
+        `).join("");
+    }
+
+
+    /* ==================================================
+       8. CAMBIAR IDIOMA
+    ================================================== */
+
+    function changeLanguage(language) {
+
+      if (!TRANSLATIONS[language]) return;
+
+      currentLanguage = language;
+
+      document.documentElement.lang = language;
+
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+        const translation = TRANSLATIONS[language][key];
+
+        if (translation !== undefined) {
+          element.innerHTML = translation;
+        }
+
+      });
+
+      document.querySelectorAll(".language-switch button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.lang === language
+        );
+      });
+
+      renderProjects();
+      renderContact();
+
+      document.title = language === "es"
+        ? "Josefina Urquiza | Analista de datos & Business Intelligence"
+        : "Josefina Urquiza | Data Analyst & Business Intelligence";
+    }
+
+
+    /* ==================================================
+       9. INICIALIZAR PROYECTOS
+    ================================================== */
+
+    function renderProjects() {
+
+      const projectList = document.getElementById("lista-proyectos");
+
+      projectList.innerHTML = PROJECTS.map(renderProject).join("");
+
+      projectList.querySelectorAll(".project").forEach(article => {
+
+        const project = PROJECTS[Number(article.dataset.index)];
+
+        initCarousel(article, project);
+
+      });
+
+      observeReveal();
+    }
+
+
+    /* ==================================================
+       10. ANIMACIONES AL DESPLAZARSE
+    ================================================== */
+
+    let revealObserver;
+
+    function observeReveal() {
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.querySelectorAll(".reveal").forEach(element => {
+          element.classList.add("visible");
+        });
+        return;
+      }
+
+      if (revealObserver) {
+        revealObserver.disconnect();
+      }
+
+      revealObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+
+        });
+
+      }, {
+        threshold: 0.12
+      });
+
+      document.querySelectorAll(".reveal:not(.visible)").forEach(element => {
+        revealObserver.observe(element);
+      });
+    }
+
+
+    /* ==================================================
+       11. NAVEGACIÓN ACTIVA
+    ================================================== */
+
+    function initActiveNavigation() {
+
+      const sections = document.querySelectorAll("main section[id]");
+      const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
+
+      const observer = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+          if (entry.isIntersecting) {
+
+            navLinks.forEach(link => {
+              link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + entry.target.id
+              );
+            });
+
+          }
+
+        });
+
+      }, {
+        rootMargin: "-30% 0px -60% 0px"
+      });
+
+      sections.forEach(section => observer.observe(section));
+    }
+
+
+    /* ==================================================
+       12. INICIO
+    ================================================== */
+
+    document.querySelectorAll(".language-switch button").forEach(button => {
+
+      button.addEventListener("click", () => {
+        changeLanguage(button.dataset.lang);
+      });
+
+    });
+
+    renderProjects();
+    renderContact();
+    observeReveal();
+    initActiveNavigation();
+
+  </script>
+
 </body>
 </html>

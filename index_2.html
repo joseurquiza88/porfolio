@@ -1,0 +1,1272 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Josefina Urquiza | Analista de datos & Business Intelligence</title>
+<meta name="description" content="Portfolio de Josefina Urquiza, analista de datos con formación en ingeniería y experiencia en investigación científica y gestión empresarial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #F7F5FC;
+  --surface: #FFFFFF;
+  --ink: #2A2146;
+  --muted: #706987;
+  --violet: #704DD8;
+  --violet-dark: #5033A8;
+  --lilac: #E9E1FB;
+  --lilac-soft: #F2EEFC;
+  --line: #E2DAF2;
+  --radius: 16px;
+  --display: "Bricolage Grotesque", sans-serif;
+  --body: "Figtree", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+a { color: var(--violet-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--violet);
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(1060px, calc(100% - 40px));
+  margin: auto;
+}
+
+/* NAVEGACIÓN */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(247,245,252,.93);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226,218,242,.8);
+}
+
+.nav-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav a:not(.brand) {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color .2s;
+}
+
+.nav a:hover { color: var(--violet); }
+
+/* HERO */
+
+.hero {
+  padding: 82px 0 76px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.35fr .8fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--violet-dark);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin: 0 0 13px;
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(38px, 5vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -.04em;
+  margin: 0 0 20px;
+  max-width: 600px;
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 570px;
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0 0 27px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 19px;
+  border-radius: 999px;
+  background: var(--violet);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid var(--violet);
+  transition: .2s;
+}
+
+.btn:hover {
+  background: var(--violet-dark);
+  border-color: var(--violet-dark);
+  transform: translateY(-1px);
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--violet-dark);
+}
+
+.btn.ghost:hover { background: var(--lilac-soft); }
+
+.hero-visual {
+  background: var(--lilac-soft);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 22px;
+}
+
+.hero-visual svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* SECCIONES GENERALES */
+
+section {
+  padding: 66px 0;
+  scroll-margin-top: 80px;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-kicker {
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin: 0 0 7px;
+}
+
+h2 {
+  font-family: var(--display);
+  font-size: clamp(27px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+  margin: 0 0 10px;
+}
+
+.lead {
+  max-width: 650px;
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* PROYECTOS DESTACADOS */
+
+.projects-list {
+  display: grid;
+  gap: 15px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+.project-card:hover {
+  border-color: #C9B9EF;
+  box-shadow: 0 8px 25px rgba(64,43,120,.055);
+}
+
+.project-top {
+  display: grid;
+  grid-template-columns: 1fr 190px;
+  gap: 25px;
+  align-items: center;
+  padding: 23px 25px;
+}
+
+.project-number {
+  color: var(--violet);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  margin-bottom: 5px;
+}
+
+.project-card h3 {
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  margin: 0 0 9px;
+}
+
+.project-summary {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 680px;
+}
+
+.project-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--lilac-soft);
+  border: 1px solid var(--line);
+}
+
+.project-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.project-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 0 25px 19px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.tags li {
+  background: var(--lilac-soft);
+  color: var(--violet-dark);
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.details-toggle {
+  border: 0;
+  background: transparent;
+  color: var(--violet-dark);
+  font: 700 13px var(--body);
+  cursor: pointer;
+  white-space: nowrap;
+  padding: 7px 0;
+}
+
+.details-toggle:hover { color: var(--violet); }
+
+.details-toggle span {
+  display: inline-block;
+  margin-left: 5px;
+  transition: transform .2s;
+}
+
+.project-card.open .details-toggle span {
+  transform: rotate(180deg);
+}
+
+.project-details {
+  display: none;
+  border-top: 1px solid var(--line);
+  padding: 23px 25px 25px;
+  background: #FEFDFF;
+}
+
+.project-card.open .project-details { display: block; }
+
+.project-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-bottom: 22px;
+}
+
+.detail-label {
+  color: var(--violet-dark);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin: 0 0 5px;
+}
+
+.detail-text {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.result-box {
+  background: var(--lilac-soft);
+  border-left: 3px solid var(--violet);
+  border-radius: 0 9px 9px 0;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+}
+
+.result-box strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.result-box p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.project-role {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 17px;
+}
+
+.project-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.project-links a {
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* CARRUSEL */
+
+.carousel {
+  max-width: 650px;
+  margin-top: 23px;
+}
+
+.carousel-frame {
+  background: var(--lilac-soft);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+}
+
+.carousel-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carousel-caption {
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+  margin: 8px 0;
+}
+
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.carousel-controls button {
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--violet-dark);
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.carousel-controls button:hover { background: var(--lilac-soft); }
+
+.carousel-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.carousel-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #D6C9F3;
+}
+
+.carousel-dots button[aria-current="true"] {
+  background: var(--violet);
+}
+
+/* OTROS PROYECTOS */
+
+#otros-proyectos { background: #F0ECF9; }
+
+.mini-projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.mini-project {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 19px;
+}
+
+.mini-project h3 {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.25;
+  margin: 0 0 7px;
+}
+
+.mini-project p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0 0 12px;
+}
+
+.mini-project a {
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* EXPERIENCIA */
+
+.experience-list {
+  display: grid;
+  gap: 12px;
+}
+
+.experience-item {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 22px;
+  padding: 19px 21px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.experience-date {
+  color: var(--violet-dark);
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 3px;
+}
+
+.experience-item h3 {
+  font-family: var(--display);
+  font-size: 18px;
+  margin: 0 0 3px;
+}
+
+.experience-company {
+  color: var(--violet-dark);
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 7px;
+}
+
+.experience-item p:last-child {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* FORMACIÓN */
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.education-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 19px;
+}
+
+.education-year {
+  color: var(--violet);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.education-card h3 {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.3;
+  margin: 7px 0;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+}
+
+/* HERRAMIENTAS */
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.tool-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 17px;
+}
+
+.tool-card h3 {
+  font-family: var(--display);
+  font-size: 16px;
+  margin: 0 0 5px;
+}
+
+.tool-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* CONTACTO */
+
+.contact-box {
+  background: var(--lilac);
+  border: 1px solid #DCD0F5;
+  border-radius: 20px;
+  padding: 36px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  max-width: 550px;
+  font-size: 14px;
+  margin: 0 0 20px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+footer {
+  padding: 25px 0 35px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 760px) {
+  .nav-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 13px 0;
+    gap: 10px;
+  }
+
+  .nav ul {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .nav a:not(.brand) { font-size: 12px; }
+
+  .hero { padding: 55px 0; }
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-visual { max-width: 390px; }
+
+  section { padding: 48px 0; }
+
+  .project-top {
+    grid-template-columns: 1fr 120px;
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .project-card h3 { font-size: 19px; }
+
+  .project-bottom {
+    padding: 0 18px 16px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .project-details { padding: 19px; }
+
+  .project-details-grid { grid-template-columns: 1fr; gap: 14px; }
+
+  .mini-projects,
+  .tools-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .education-grid { grid-template-columns: 1fr; }
+
+  .experience-item {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrap { width: min(100% - 28px, 1060px); }
+
+  .project-top { grid-template-columns: 1fr; }
+
+  .project-preview {
+    max-width: 220px;
+    order: -1;
+  }
+
+  .mini-projects,
+  .tools-grid { grid-template-columns: 1fr; }
+
+  .contact-box { padding: 25px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#inicio">Josefina Urquiza</a>
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- PRESENTACIÓN -->
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Analista de datos · Business Intelligence</p>
+        <h1>Una mirada integral de los datos</h1>
+        <p class="hero-description">
+          Analista de datos con formación en ingeniería y experiencia en investigación científica y gestión operativa empresarial. Especializada en análisis estadístico, exploratorio y modelado predictivo, con conocimientos en integración y procesamiento de datos, evaluación de modelos e interpretación de resultados.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#proyectos">Ver proyectos</a>
+          <a class="btn ghost" href="#contacto">Contactarme</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg viewBox="0 0 360 270" role="img" aria-label="Gráfico de barras y línea de tendencia">
+          <rect width="360" height="270" rx="20" fill="#EFEAFB"/>
+          <path d="M35 225 H330" stroke="#CBBBF5" stroke-width="2"/>
+          <rect x="55" y="150" width="38" height="75" rx="7" fill="#D5C8F5"/>
+          <rect x="115" y="118" width="38" height="107" rx="7" fill="#C2B0F0"/>
+          <rect x="175" y="135" width="38" height="90" rx="7" fill="#AA93E9"/>
+          <rect x="235" y="78" width="38" height="147" rx="7" fill="#8B6DDF"/>
+          <rect x="295" y="45" width="25" height="180" rx="7" fill="#704DD8"/>
+          <polyline points="74,130 134,100 194,116 254,62 307,32" fill="none" stroke="#2A2146" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="307" cy="32" r="6" fill="#2A2146"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYECTOS DESTACADOS -->
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Trabajo aplicado</p>
+        <h2>Proyectos destacados</h2>
+        <p class="lead">
+          Una selección de proyectos de análisis de datos, investigación y Business Intelligence. Cada uno aborda distintas etapas del trabajo con información.
+        </p>
+      </div>
+
+      <div class="projects-list" id="lista-proyectos"></div>
+    </div>
+  </section>
+
+  <!-- OTROS PROYECTOS: SE MUESTRA CUANDO HAYA ELEMENTOS -->
+
+  <section id="otros-proyectos" hidden>
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Exploraciones y trabajos puntuales</p>
+        <h2>Otros proyectos</h2>
+        <p class="lead">
+          Análisis más breves, ejercicios y desarrollos complementarios.
+        </p>
+      </div>
+      <div class="mini-projects" id="lista-otros-proyectos"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCIA PROFESIONAL -->
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Recorrido profesional</p>
+        <h2>Experiencia profesional</h2>
+        <p class="lead">
+          Experiencia en análisis de datos, investigación científica y gestión operativa.
+        </p>
+      </div>
+
+      <div class="experience-list">
+
+        <article class="experience-item">
+          <div class="experience-date">Desde 11/2016</div>
+          <div>
+            <h3>Administrativa · Análisis de datos</h3>
+            <p class="experience-company">Isla Ecológica S.A. · Trabajo independiente / part-time</p>
+            <p>
+              Desarrollo de dashboards e indicadores en Power BI para más de cinco clientes y automatización de reportes internos con Python. Seguimiento de información operativa y administrativa.
+            </p>
+          </div>
+        </article>
+
+        <article class="experience-item">
+          <div class="experience-date">04/2020 – 04/2026</div>
+          <div>
+            <h3>Investigadora</h3>
+            <p class="experience-company">CONICET · Doctorado en Ingeniería, UTN FR Mendoza</p>
+            <p>
+              Integración y análisis de datos de distintas fuentes, análisis estadístico y desarrollo y evaluación de modelos predictivos aplicados al estudio de la contaminación atmosférica.
+            </p>
+          </div>
+        </article>
+
+        <article class="experience-item">
+          <div class="experience-date">05/2019 – 04/2020</div>
+          <div>
+            <h3>Asesora ambiental y en seguridad e higiene</h3>
+            <p class="experience-company">Equiglob Ingeniería</p>
+            <p>
+              Participación en estudios de impacto ambiental y trabajos de asesoramiento, integrando indicadores ambientales, sociales y económicos.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACIÓN ACADÉMICA -->
+
+  <section id="formacion">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Formación</p>
+        <h2>Formación académica</h2>
+      </div>
+
+      <div class="education-grid">
+
+        <article class="education-card">
+          <span class="education-year">2020 – 2026</span>
+          <h3>Doctorado en Ingeniería</h3>
+          <p>UTN · Facultad Regional Mendoza</p>
+        </article>
+
+        <article class="education-card">
+          <span class="education-year">2019</span>
+          <h3>Licenciatura en Higiene y Seguridad Laboral</h3>
+          <p>Universidad Blas Pascal</p>
+        </article>
+
+        <article class="education-card">
+          <span class="education-year">2018</span>
+          <h3>Licenciatura en Gestión Ambiental</h3>
+          <p>Universidad Blas Pascal</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- HERRAMIENTAS -->
+
+  <section id="herramientas">
+    <div class="wrap">
+      <div class="section-heading">
+        <p class="section-kicker">Tecnologías</p>
+        <h2>Herramientas y tecnologías</h2>
+        <p class="lead">
+          Tecnologías aplicadas en proyectos de análisis de datos, investigación científica y gestión empresarial.
+        </p>
+      </div>
+
+      <div class="tools-grid">
+
+        <article class="tool-card">
+          <h3>Power BI y visualización</h3>
+          <p>Power Query, DAX, modelado de datos y dashboards. También Looker Studio y Tableau.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>SQL y bases de datos</h3>
+          <p>SQL Server, PostgreSQL y MySQL. Consultas, integración, transformación y análisis de datos.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Python</h3>
+          <p>Pandas, NumPy y Scikit-learn. Procesamiento, análisis exploratorio y modelado predictivo.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>R</h3>
+          <p>dplyr, ggplot2 y Shiny. Análisis estadístico y visualización de datos.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>GIS y análisis geoespacial</h3>
+          <p>QGIS, ArcGIS, Google Earth Engine y GeoPandas. Datos espaciales e imágenes satelitales.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Excel y Google Sheets</h3>
+          <p>Organización, procesamiento y análisis de información, reportes e indicadores.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Git y GitHub</h3>
+          <p>Control de versiones y documentación de proyectos.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>IA generativa</h3>
+          <p>ChatGPT, GitHub Copilot y Claude. Asistencia en programación, consultas técnicas y documentación.</p>
+        </article>
+
+        <article class="tool-card">
+          <h3>Databricks</h3>
+          <p>Conocimientos básicos.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+
+  <section id="contacto">
+    <div class="wrap">
+      <div class="contact-box">
+        <p class="section-kicker">Contacto</p>
+        <h2>Hablemos</h2>
+        <p>
+          Estoy abierta a nuevas oportunidades como analista de datos o BI. Si querés conocer más sobre mi experiencia o alguno de mis proyectos, podés contactarme.
+        </p>
+        <div class="contact-links" id="contact-links"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Josefina Urquiza · Córdoba, Argentina.</div>
+</footer>
+
+<script>
+/* =====================================================
+   DATOS EDITABLES
+   ===================================================== */
+
+const CONTACT = {
+  github: "https://github.com/joseurquiza88",
+  linkedin: "https://www.linkedin.com/in/josefina-urquizap/",
+  email: "josefina.urquizap@gmail.com",
+  cv: "CV_Josefina Urquiza.pdf",
+  cvEn: "CV_Josefina Urquiza_EN.pdf"
+};
+
+/* PROYECTOS PRINCIPALES */
+
+const PROJECTS = [
+
+  {
+    title: "Predicción de contaminación atmosférica en centros urbanos de América Latina",
+    summary: "Evaluación de modelos predictivos para estimar concentraciones de PM2.5 mediante la integración de información satelital, mediciones de estaciones de monitoreo, variables meteorológicas y datos de uso y cobertura del suelo.",
+    context: "El proyecto estudió la variabilidad espacio-temporal de la contaminación atmosférica a partir de datos de distintas fuentes. Se trabajó con información satelital, mediciones de estaciones de monitoreo, variables meteorológicas y datos de uso y cobertura del suelo.",
+    result: "Generación de mapas de concentraciones con una resolución espacial de 1 km para seis ciudades y evaluación de más de 12 modelos.",
+    role: "Proyecto desarrollado en el marco del Doctorado en Ingeniería (orientación civil-ambiental), con beca CONICET.",
+    tags: ["Python", "R", "Machine Learning", "Datos geoespaciales", "QGIS", "SQL"],
+    repo: "https://github.com/joseurquiza88/Prediccion-AQ-LatAm",
+    slides: [
+      { src: "assets/pm25/1.png", caption: "Objetivo general del proyecto" },
+      { src: "assets/pm25/2.png", caption: "Objetivos específicos del proyecto" },
+      { src: "assets/pm25/3.png", caption: "Mapa de concentraciones estimadas" },
+      { src: "assets/pm25/4.png", caption: "Análisis realizados" },
+      { src: "assets/pm25/5.png", caption: "Análisis realizados" }
+    ]
+  },
+
+  {
+    title: "Integración y análisis de información contable en una PyME",
+    summary: "Desarrollo de un flujo ETL para integrar, procesar y estructurar información contable y financiera proveniente de distintas fuentes.",
+    context: "Mediante Python, PostgreSQL y Power BI, el proyecto busca sistematizar procesos, automatizar reportes y facilitar el análisis de información para el seguimiento financiero y la gestión de la empresa.",
+    result: "Se redujo en un 90% el tiempo de elaboración del reporte mensual destinado a un especialista externo.",
+    role: "Proyecto personal desarrollado y aplicado en una PyME.",
+    tags: ["Python", "Power BI", "SQL", "ETL", "Automatización"],
+    repo: "https://github.com/joseurquiza88/Data_Analytics/tree/main/Contabilidad_Empresa",
+    slides: [
+      { src: "assets/contabilidad/1.png", caption: "Esquema del flujo del proyecto" },
+      { src: "assets/contabilidad/2.png", caption: "Estado de situación financiera" },
+      { src: "assets/contabilidad/3.png", caption: "Análisis vertical" },
+      { src: "assets/contabilidad/4.png", caption: "Análisis" }
+    ]
+  },
+
+  {
+    title: "Bike Store: Rendimiento comercial y oportunidades de crecimiento",
+    summary: "Análisis del desempeño comercial de una cadena de tres tiendas de bicicletas en Estados Unidos, a partir de datos de ventas, productos, clientes, vendedores e inventario.",
+    context: "El análisis comprende el período 2016–2018 y permite explorar el comportamiento comercial desde distintas perspectivas: tiendas, productos, clientes, vendedores y pedidos.",
+    result: "Una sola tienda concentra cerca del 70% de los ingresos y el 31,7% de los pedidos completados se entregó con retraso.",
+    role: "Proyecto final del Grupo de Trabajo de Data Analytics de Blur Consulting.",
+    tags: ["Power BI", "DAX", "Power Query", "Modelo estrella", "Business Intelligence"],
+    repo: "https://github.com/joseurquiza88/bike-store-business-intelligence",
+    slides: [
+      { src: "assets/bike-store/1.png", caption: "Resumen ejecutivo" },
+      { src: "assets/bike-store/2.png", caption: "Tiendas y vendedores" },
+      { src: "assets/bike-store/3.png", caption: "Productos y categorías" },
+      { src: "assets/bike-store/4.png", caption: "Clientes" },
+      { src: "assets/bike-store/5.png", caption: "Pedidos y envíos" },
+      { src: "assets/bike-store/6.png", caption: "Inventario" },
+      { src: "assets/bike-store/7.png", caption: "Hallazgos" },
+      { src: "assets/bike-store/8.png", caption: "Recomendaciones" }
+    ]
+  },
+
+  {
+    title: "Análisis de transacciones bancarias y patrones asociados a fraude",
+    summary: "Preparación, validación y análisis de un dataset sintético de un millón de transacciones bancarias mediante SQL Server.",
+    context: "El proyecto abarcó el perfilamiento y limpieza de datos, el diseño e implementación de un modelo dimensional en estrella y el desarrollo de consultas SQL para explorar la distribución de las operaciones y comparar transacciones etiquetadas como fraude y legítimas.",
+    result: "Aproximadamente el 5% de las transacciones estaba etiquetado como fraude, representando cerca del 6% del importe total. Se compararon tasas, volúmenes e importes por ubicación, método de pago, dispositivo y categoría de comercio.",
+    role: "Proyecto final de la primera etapa de SQL del Grupo de Trabajo de Data Analytics & BI de Blur Consulting. Los resultados corresponden a etiquetas de un dataset sintético.",
+    tags: ["SQL Server", "SQL", "Modelo dimensional", "Esquema estrella", "Calidad de datos"],
+    repo: "https://github.com/joseurquiza88/Proyectos-SQL/tree/59d2ce479eefea5e4c7cbe1822310af5f6e133a9/SQL_Server/Proyectos_finales",
+    slides: [
+      { src: "assets/bank-fraud/1.png", caption: "Modelo dimensional en estrella" }
+    ]
+  }
+
+];
+
+/* OTROS PROYECTOS
+   Agregá acá análisis más breves cuando quieras mostrarlos.
+   La sección aparece automáticamente si agregás al menos uno.
+
+   Ejemplo de estructura:
+
+   {
+     title: "Título del análisis",
+     description: "Breve descripción del trabajo.",
+     tools: "SQL · Python",
+     link: "https://github.com/..."
+   }
+*/
+
+const OTHER_PROJECTS = [];
+
+/* =====================================================
+   FUNCIONES
+   ===================================================== */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function renderProject(project, index) {
+  const tags = project.tags
+    .map(tag => `<li>${escapeHTML(tag)}</li>`)
+    .join("");
+
+  const preview = project.slides?.length
+    ? `<div class="project-preview">
+         <img src="${escapeHTML(project.slides[0].src)}"
+              alt="${escapeHTML(project.slides[0].caption)}"
+              onerror="this.style.visibility='hidden'">
+       </div>`
+    : "";
+
+  const slides = project.slides || [];
+
+  const carousel = slides.length
+    ? `
+      <div class="carousel" data-project="${index}">
+        <div class="carousel-frame">
+          <img src="${escapeHTML(slides[0].src)}"
+               alt="${escapeHTML(slides[0].caption)}">
+        </div>
+        <p class="carousel-caption">${escapeHTML(slides[0].caption)}</p>
+        ${slides.length > 1 ? `
+          <div class="carousel-controls">
+            <button type="button" class="prev" aria-label="Imagen anterior">‹</button>
+            <div class="carousel-dots">
+              ${slides.map((slide, i) =>
+                `<button type="button" aria-label="Ver imagen ${i + 1}"
+                  aria-current="${i === 0 ? "true" : "false"}"></button>`
+              ).join("")}
+            </div>
+            <button type="button" class="next" aria-label="Imagen siguiente">›</button>
+          </div>` : ""}
+      </div>`
+    : "";
+
+  return `
+    <article class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-number">PROYECTO 0${index + 1}</div>
+          <h3>${escapeHTML(project.title)}</h3>
+          <p class="project-summary">${escapeHTML(project.summary)}</p>
+        </div>
+        ${preview}
+      </div>
+
+      <div class="project-bottom">
+        <ul class="tags">${tags}</ul>
+        <button class="details-toggle" type="button" aria-expanded="false">
+          Ver detalles <span>⌄</span>
+        </button>
+      </div>
+
+      <div class="project-details">
+        <div class="project-details-grid">
+          <div>
+            <p class="detail-label">Descripción</p>
+            <p class="detail-text">${escapeHTML(project.context)}</p>
+          </div>
+          <div>
+            <p class="detail-label">Resultado / hallazgo</p>
+            <div class="result-box">
+              <p>${escapeHTML(project.result)}</p>
+            </div>
+            <p class="project-role">${escapeHTML(project.role)}</p>
+          </div>
+        </div>
+
+        <div class="project-links">
+          <a href="${escapeHTML(project.repo)}" target="_blank" rel="noopener noreferrer">
+            Ver repositorio en GitHub ↗
+          </a>
+        </div>
+
+        ${carousel}
+      </div>
+    </article>
+  `;
+}
+
+function initProjectCards() {
+  document.querySelectorAll(".project-card").forEach(card => {
+    const button = card.querySelector(".details-toggle");
+
+    button.addEventListener("click", () => {
+      const isOpen = card.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(isOpen));
+      button.firstChild.textContent = isOpen ? "Ocultar detalles " : "Ver detalles ";
+    });
+  });
+}
+
+function initCarousels() {
+  document.querySelectorAll(".carousel").forEach(carousel => {
+    const projectIndex = Number(carousel.dataset.project);
+    const slides = PROJECTS[projectIndex].slides;
+    const img = carousel.querySelector("img");
+    const caption = carousel.querySelector(".carousel-caption");
+    const dots = carousel.querySelectorAll(".carousel-dots button");
+
+    let current = 0;
+
+    function showSlide(index) {
+      current = (index + slides.length) % slides.length;
+      const slide = slides[current];
+
+      img.src = slide.src;
+      img.alt = slide.caption;
+      caption.textContent = slide.caption;
+
+      dots.forEach((dot, i) => {
+        dot.setAttribute("aria-current", String(i === current));
+      });
+    }
+
+    const prev = carousel.querySelector(".prev");
+    const next = carousel.querySelector(".next");
+
+    if (prev) prev.addEventListener("click", () => showSlide(current - 1));
+    if (next) next.addEventListener("click", () => showSlide(current + 1));
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener("click", () => showSlide(i));
+    });
+  });
+}
+
+function renderOtherProjects() {
+  if (!OTHER_PROJECTS.length) return;
+
+  const section = document.getElementById("otros-proyectos");
+  const list = document.getElementById("lista-otros-proyectos");
+
+  section.hidden = false;
+
+  list.innerHTML = OTHER_PROJECTS.map(project => `
+    <article class="mini-project">
+      <h3>${escapeHTML(project.title)}</h3>
+      <p>${escapeHTML(project.description)}</p>
+      <p><strong>${escapeHTML(project.tools)}</strong></p>
+      ${project.link ? `
+        <a href="${escapeHTML(project.link)}"
+           target="_blank" rel="noopener noreferrer">
+          Ver proyecto ↗
+        </a>` : ""}
+    </article>
+  `).join("");
+}
+
+function renderContact() {
+  const links = [
+    { url: CONTACT.linkedin, label: "LinkedIn", primary: true },
+    { url: CONTACT.email ? "mailto:" + CONTACT.email : "", label: "Email", primary: true },
+    { url: CONTACT.github, label: "GitHub", primary: false },
+    { url: CONTACT.cv, label: "Descargar CV", primary: false },
+    { url: CONTACT.cvEn, label: "Download CV (English)", primary: false }
+  ];
+
+  document.getElementById("contact-links").innerHTML =
+    links.filter(item => item.url).map(item => `
+      <a class="btn ${item.primary ? "" : "ghost"}"
+         href="${escapeHTML(item.url)}"
+         ${item.url.startsWith("http") ? 'target="_blank" rel="noopener noreferrer"' : ""}
+         ${item.label.includes("Descargar") || item.label.includes("Download") ? "download" : ""}>
+        ${escapeHTML(item.label)}
+      </a>
+    `).join("");
+}
+
+/* INICIALIZACIÓN */
+
+document.getElementById("lista-proyectos").innerHTML =
+  PROJECTS.map(renderProject).join("");
+
+initProjectCards();
+initCarousels();
+renderOtherProjects();
+renderContact();
+
+</script>
+</body>
+</html>
