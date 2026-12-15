@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  
   <style>
     :root {
       --bg: #faf9ff;
@@ -1511,6 +1512,96 @@
         transform: none;
       }
     }
+  
+
+    /* PROJECTS - DISEÑO MÁS COMPACTO */
+
+    .section.projects-section {
+      padding: 65px 0;
+    }
+
+    .project-list {
+      gap: 18px;
+    }
+
+    .project {
+      grid-template-columns: 0.78fr 1.22fr;
+      gap: 25px;
+      padding: 22px;
+      border-radius: 19px;
+    }
+
+    .project:nth-child(even) {
+      grid-template-columns: 1.22fr 0.78fr;
+    }
+
+    .frame {
+      aspect-ratio: 4 / 3;
+      border-radius: 13px;
+    }
+
+    .project h3 {
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      margin: 8px 0;
+      line-height: 1.2;
+    }
+
+    .context {
+      font-size: 0.83rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .result {
+      padding: 10px 13px;
+      margin-bottom: 10px;
+      font-size: 0.79rem;
+      line-height: 1.45;
+    }
+
+    .role {
+      font-size: 0.73rem;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      gap: 5px;
+      margin-bottom: 11px;
+    }
+
+    .tags li {
+      padding: 4px 8px;
+      font-size: 0.63rem;
+    }
+
+    .caption {
+      font-size: 0.7rem;
+      margin-top: 6px;
+    }
+
+    .controls {
+      margin-top: 7px;
+    }
+
+    .controls button {
+      width: 29px;
+      height: 29px;
+    }
+
+    @media (max-width: 900px) {
+      .project,
+      .project:nth-child(even) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .project-media {
+        max-width: 560px;
+      }
+    }
+
+
+
   </style>
 </head>
 
